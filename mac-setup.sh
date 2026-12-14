@@ -98,13 +98,23 @@ SPOTLIGHT_SKIP=(
   "$HOME/Library/Application Support/Firefox" $HOME/.cache $HOME/.local $HOME/.npm $HOME/.cargo $HOME/.rustup
   $HOME/.config $HOME/code /opt/homebrew /usr/local
 )
+is_daemon() { [[ -f /System/Library/LaunchDaemons/$1.plist ]]; }
+# Each service is switched in its own domain: daemons in system (needs sudo), agents in gui/$UID
+# WITHOUT sudo — on macOS 27 a sudo'd gui/ override lands in the wrong database and never applies.
+# (bootout of Apple services is refused while SIP is on, so the change takes effect at reboot.)
 toggle_services() { # $1 = disable|enable
   for s in $SERVICES; do
-    for d in system gui/$UID; do
-      sudo launchctl $1 $d/$s 2>/dev/null
-      [[ $1 == disable ]] && sudo launchctl bootout $d/$s 2>/dev/null
-    done
+    if is_daemon $s; then sudo launchctl $1 system/$s 2>/dev/null
+    else launchctl $1 gui/$UID/$s 2>/dev/null; fi
+    [[ $1 == enable ]] && { sudo launchctl enable system/$s; sudo launchctl enable gui/$UID/$s; launchctl enable gui/$UID/$s; } 2>/dev/null
   done
+}
+services_disabled() {   # how many of SERVICES carry a disable override in their own domain
+  local sys=$(launchctl print-disabled system) gui=$(launchctl print-disabled gui/$UID) s n=0
+  for s in $SERVICES; do
+    if is_daemon $s; then [[ $sys == *"\"$s\" => disabled"* ]] && ((n++))
+    else [[ $gui == *"\"$s\" => disabled"* ]] && ((n++)); fi
+  done; print $n
 }
 disable_services() { say "Disabling ${#SERVICES} Apple background services"; toggle_services disable; }
 # ── Shared paths and helpers (setup, --check, --undo) ─────────────────────────
@@ -113,10 +123,12 @@ SPOTLIGHT_CFG=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
 PLISTBUDDY=/usr/libexec/PlistBuddy
 FF_BIN=/Applications/Firefox.app/Contents/MacOS/firefox
 FF_ROOT=~/Library/Application\ Support/Firefox
+has_full_disk_access() { defaults write com.apple.universalaccess _macsetup_probe -bool true 2>/dev/null \
+           && defaults delete com.apple.universalaccess _macsetup_probe 2>/dev/null; }
 ff_profile() {   # the profile Firefox actually uses: installs.ini, then profiles.ini, then a name guess
   local p ini
   for ini in "$FF_ROOT/installs.ini" "$FF_ROOT/profiles.ini"; do
-    [[ -f $ini ]] || continue
+    [[ -r $ini ]] || continue
     p=$(awk -F= '/^Default=Profiles\//{print $2; exit}' "$ini")
     [[ -n $p && -d $FF_ROOT/$p ]] && { print -r -- "$FF_ROOT/$p"; return; }
   done
@@ -142,6 +154,8 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "Firewall on"                 sh -c "$FIREWALL --getglobalstate | grep -qi 'enabled'"
   check "Firewall stealth mode"       sh -c "$FIREWALL --getstealthmode | grep -qi 'on'"
   check "FileVault on"                sh -c "fdesetup isactive | grep -q true"
+  local nd=$(services_disabled)
+  check "Apple services off ($nd/${#SERVICES})" test $nd -ge $(( ${#SERVICES} * 9 / 10 ))
   check "Game overlay disabled"       sh -c "launchctl print-disabled gui/$UID | grep -q '\"com.apple.GameOverlayUI\" => disabled'"
   check "Increase Contrast on"        sh -c "defaults read com.apple.universalaccess increaseContrast | grep -q 1"
   check "Commit Mono font"            sh -c "ls ~/Library/Fonts/CommitMono* /Library/Fonts/CommitMono* 2>/dev/null | grep -q ."
@@ -153,15 +167,19 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "Menu bar auto-hides"         sh -c "defaults read -g _HIHideMenuBar | grep -q 1"
   check "Dock auto-hides"             sh -c "defaults read com.apple.dock autohide | grep -q 1"
   check "Dock on the left"            sh -c "defaults read com.apple.dock orientation | grep -q left"
+  check "Dock small, own apps only"   sh -c "defaults read com.apple.dock tilesize | grep -qx 30 && ! defaults read com.apple.dock persistent-apps | grep -q /System/Applications"
   check "Open-file limit raised"      sh -c "launchctl limit maxfiles | grep -q 65536"
-  check "macOS auto-updates off"      sh -c "defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled | grep -q 0"
+  check "macOS auto-updates off"      sh -c "softwareupdate --schedule 2>&1 | grep -qi 'off'"
   check "Accessibility (no glass)"    sh -c "defaults read com.apple.universalaccess reduceTransparency | grep -q 1"
   check "Square window corners"       sh -c "defaults read -g NSConvolutionOverride1 | grep -q 0.01 && defaults read -g NSConvolutionOverride2 | grep -q 0.01"
-  check "Spotlight exclusions"        sudo sh -c "/usr/libexec/PlistBuddy -c 'Print :Exclusions' $SPOTLIGHT_CFG | grep -q Caches"
   TARGET_RES=${"$(more_space 2>/dev/null)"#*res:}; TARGET_RES=${TARGET_RES%% *}
   check "More Space resolution"       sh -c "displayplacer list | grep -q 'res:$TARGET_RES .*current mode'"
   check "Wallpaper in place"          test -f ~/Pictures/wallpaper.png
-  check "Firefox theme"               test -f "$(ff_profile)/chrome/userChrome.css"
+  if has_full_disk_access; then     # these two read protected folders: without FDA they'd fail falsely
+    check "Spotlight exclusions"      sudo sh -c "/usr/libexec/PlistBuddy -c 'Print :Exclusions' $SPOTLIGHT_CFG | grep -q Caches"
+    local ffp ffmiss=0; for ffp in "${(@f)$(ff_profiles)}"; do [[ -z $ffp || -f $ffp/chrome/userChrome.css ]] || ((ffmiss++)); done
+    check "Firefox theme (all profiles)" test -n "$(ff_profiles)" -a $ffmiss -eq 0
+  else print -P "  %F{8}–%f Spotlight exclusions, Firefox theme: skipped (this terminal has no Full Disk Access)"; fi
   local total=$(( ${#FAILS} )); (( total )) && print -P "  %F{214}$total need attention%f" || print -P "  %F{114}all good%f"
 }
 
@@ -205,8 +223,6 @@ FREE_GB=$(( $(df -k / | awk 'NR==2{print $4}') / 1048576 ))
 
 # Full Disk Access for the terminal running this script (macOS blocks accessibility
 # settings and the Spotlight config without it — and fails silently).
-has_full_disk_access() { defaults write com.apple.universalaccess _macsetup_probe -bool true 2>/dev/null \
-           && defaults delete com.apple.universalaccess _macsetup_probe 2>/dev/null; }
 RESUME_AGENT=~/Library/LaunchAgents/local.mac-setup.resume.plist; RESUME_CMD=~/.mac-setup-resume.command
 remove_resume_agent() { launchctl bootout gui/$UID/local.mac-setup.resume 2>/dev/null; rm -f $RESUME_AGENT $RESUME_CMD; }
 if ! has_full_disk_access; then
@@ -358,6 +374,7 @@ for k in AutomaticCheckEnabled AutomaticDownload AutomaticallyInstallMacOSUpdate
 sudo defaults write /Library/Preferences/com.apple.commerce AutoUpdate -bool false
 defaults write com.apple.commerce AutoUpdate -bool false
 sudo softwareupdate --schedule off >/dev/null 2>&1
+softwareupdate --schedule 2>&1 | grep -qi off || warn "macOS still checks for updates — System Settings › General › Software Update › ⓘ › Check for updates: off"
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 0
 defaults -currentHost write com.apple.screensaver idleTime -int 600       # screensaver + lock after 10 min
@@ -475,6 +492,7 @@ for app in /Applications/Ghostty.app /Applications/Firefox.app  \
   [[ -d $app ]] && defaults write $DOCK persistent-apps -array-add \
     "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>$app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
 done
+killall Dock 2>/dev/null   # restart now so the running Dock can't write its old layout (Apps, Notes, size 44) back over ours
 
 # ── 9. Desktop, Finder, input ─────────────────────────────────────────────────
 say "Desktop, Finder, input"
@@ -1050,9 +1068,10 @@ say "Default apps"
 bundle_id() { local a=/Applications/$1.app; [[ -d $a ]] && defaults read "$a/Contents/Info" CFBundleIdentifier 2>/dev/null; }
 set_default() { local n=$1 id=$(bundle_id "$1"); shift; [[ -z $id ]] && { warn "$n not found for defaults"; return; }
            for e in "$@"; do duti -s "$id" "$e" all; done; }
-set_default mpv                    mp4 mkv mov avi webm m4v flv wmv mp3 flac wav m4a ogg opus aac
+# public.mpeg-4 too: QuickTime keeps .mp4 unless the UTI itself is reassigned
+set_default mpv                    mp4 mkv mov avi webm m4v flv wmv mp3 flac wav m4a ogg opus aac public.mpeg-4 public.mpeg-4-audio
 set_default Ghostty                command tool
-set_default Transmission           torrent
+set_default Transmission           org.bittorrent.torrent        # the UTI: "torrent" as an extension fails (-50)
 TRANSMISSION_ID=$(bundle_id Transmission); [[ -n $TRANSMISSION_ID ]] && duti -s "$TRANSMISSION_ID" magnet
 if command -v git >/dev/null; then
   git_set() { git config --global "$@"; }
@@ -1134,8 +1153,12 @@ plutil -extract policies json -o - $FF_POLICY | plutil -convert xml1 -o $FF_POLI
 rm -f $FF_POLICY $FF_POLICY.plist
 
 FF_PENDING=0
-ff_theme() {   # user.js + userChrome/userContent into the profile Firefox actually uses
-  local profile=$(ff_profile); [[ -n $profile ]] || return 1
+ff_profiles() { print -rl -- "$FF_ROOT"/Profiles/*(N/); }   # every profile: Firefox's profile switcher makes more
+ff_theme() {   # theme every profile, so whichever one opens looks the same
+  local p n=0; for p in "${(@f)$(ff_profiles)}"; do [[ -n $p ]] && ff_theme_one "$p" && ((n++)); done; (( n ))
+}
+ff_theme_one() {   # user.js + userChrome/userContent into one profile
+  local profile=$1
   put "$profile/user.js" <<'EOF'
 // managed by mac-setup
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
@@ -1196,7 +1219,8 @@ EOF
 .tab-label { font-size: 12px !important; }
 #urlbar-background { border-radius: 4px !important; border: 1px solid var(--e-line) !important; }
 #urlbar[focused] #urlbar-background { border-color: var(--e-acc) !important; }
-#firefox-view-button, #alltabs-button, .titlebar-spacer { display: none !important; }
+#firefox-view-button, #alltabs-button, .titlebar-spacer[type="post-tabs"] { display: none !important; }
+.titlebar-spacer[type="pre-tabs"] { width: 16px !important; }   /* gap between the window buttons and the first tab */
 /* toolbar: back · reload · address bar · puzzle (extensions) · ≡ */
 #forward-button:is([disabled]), #fxa-toolbar-menu-button,
 #sidebar-button, #save-to-pocket-button, #home-button, #library-button,
@@ -1226,6 +1250,7 @@ if [[ -x $FF_BIN ]]; then
     kill $FF_PID 2>/dev/null; wait $FF_PID 2>/dev/null
   fi
   ff_theme || FF_PENDING=1        # no profile yet: themed once Firefox opens at the end
+  pgrep -xq firefox && say "Firefox is open — quit and reopen it to load the theme"
 fi
 open -a LuLu
 sleep 3; open "x-apple.systempreferences:com.apple.LoginItems-Settings.extension" 2>/dev/null   # switch LuLu on here

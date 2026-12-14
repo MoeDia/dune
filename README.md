@@ -12,7 +12,7 @@ Coral on charcoal · square windows · no Liquid Glass · no Apple bloat · no s
 
 ## Install
 
-On a **fresh** macOS 26 (Tahoe) Mac, Apple silicon:
+On a **fresh** macOS 26 (Tahoe) or 27 Mac, Apple silicon:
 
 ```bash
 git clone https://github.com/MoeDia/dune.git && zsh dune/mac-setup.sh
