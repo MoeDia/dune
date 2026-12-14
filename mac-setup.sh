@@ -118,6 +118,7 @@ services_disabled() {   # how many of SERVICES carry a disable override in their
 }
 disable_services() { say "Disabling ${#SERVICES} Apple background services"; toggle_services disable; }
 # ── Shared paths and helpers (setup, --check, --undo) ─────────────────────────
+OS_MAJOR=${$(sw_vers -productVersion)%%.*}
 FIREWALL=/usr/libexec/ApplicationFirewall/socketfilterfw
 SPOTLIGHT_CFG=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
 PLISTBUDDY=/usr/libexec/PlistBuddy
@@ -134,6 +135,7 @@ ff_profile() {   # the profile Firefox actually uses: installs.ini, then profile
   done
   for p in "$FF_ROOT"/Profiles/*.default-release(N/) "$FF_ROOT"/Profiles/*.default*(N/); do print -r -- $p; return; done
 }
+ff_profiles() { print -rl -- "$FF_ROOT"/Profiles/*(N/); }   # every profile: Firefox's profile switcher makes more
 more_space() {
   displayplacer list 2>/dev/null | awk '
     /^Persistent screen id:/ { id=$4; builtin=0 }
@@ -155,14 +157,18 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "Firewall stealth mode"       sh -c "$FIREWALL --getstealthmode | grep -qi 'on'"
   check "FileVault on"                sh -c "fdesetup isactive | grep -q true"
   local nd=$(services_disabled)
-  check "Apple services off ($nd/${#SERVICES})" test $nd -ge $(( ${#SERVICES} * 9 / 10 ))
-  check "Game overlay disabled"       sh -c "launchctl print-disabled gui/$UID | grep -q '\"com.apple.GameOverlayUI\" => disabled'"
+  if (( OS_MAJOR >= 27 )); then   # macOS 27 drops launchd overrides for Apple services at reboot (SIP)
+    print -P "  %F{8}–%f Apple services off: $nd/${#SERVICES} — macOS 27 re-enables them at boot; hosts block + settings still apply"
+  else
+    check "Apple services off ($nd/${#SERVICES})" test $nd -ge $(( ${#SERVICES} * 9 / 10 ))
+    check "Game overlay disabled"     sh -c "launchctl print-disabled gui/$UID | grep -q '\"com.apple.GameOverlayUI\" => disabled'"
+    check "Game Mode daemon disabled" sh -c "launchctl print-disabled system | grep -q '\"com.apple.gamepolicyd\" => disabled'"
+    check "Game Mode agent disabled"  sh -c "launchctl print-disabled gui/$UID | grep -q '\"com.apple.GamePolicyAgent\" => disabled'"
+    [[ ${AFTER_REBOOT:-0} == 1 ]] && check "Game Mode not running" sh -c "! pgrep -x gamepolicyd && ! pgrep -x GamePolicyAgent && ! pgrep -x GameOverlayUI"
+  fi
   check "Increase Contrast on"        sh -c "defaults read com.apple.universalaccess increaseContrast | grep -q 1"
   check "Commit Mono font"            sh -c "ls ~/Library/Fonts/CommitMono* /Library/Fonts/CommitMono* 2>/dev/null | grep -q ."
   check "Apple hosts block"           grep -q '# >>> mac-setup' /etc/hosts
-  check "Game Mode daemon disabled"   sh -c "launchctl print-disabled system | grep -q '\"com.apple.gamepolicyd\" => disabled'"
-  check "Game Mode agent disabled"    sh -c "launchctl print-disabled gui/$UID | grep -q '\"com.apple.GamePolicyAgent\" => disabled'"
-  [[ ${AFTER_REBOOT:-0} == 1 ]] && check "Game Mode not running"       sh -c "! pgrep -x gamepolicyd && ! pgrep -x GamePolicyAgent && ! pgrep -x GameOverlayUI"
   check "Clock shows seconds"         sh -c "defaults read com.apple.menuextra.clock ShowSeconds | grep -q 1"
   check "Menu bar auto-hides"         sh -c "defaults read -g _HIHideMenuBar | grep -q 1"
   check "Dock auto-hides"             sh -c "defaults read com.apple.dock autohide | grep -q 1"
@@ -1153,7 +1159,6 @@ plutil -extract policies json -o - $FF_POLICY | plutil -convert xml1 -o $FF_POLI
 rm -f $FF_POLICY $FF_POLICY.plist
 
 FF_PENDING=0
-ff_profiles() { print -rl -- "$FF_ROOT"/Profiles/*(N/); }   # every profile: Firefox's profile switcher makes more
 ff_theme() {   # theme every profile, so whichever one opens looks the same
   local p n=0; for p in "${(@f)$(ff_profiles)}"; do [[ -n $p ]] && ff_theme_one "$p" && ((n++)); done; (( n ))
 }

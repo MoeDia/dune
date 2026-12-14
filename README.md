@@ -37,7 +37,7 @@ zsh dune/mac-setup.sh --check     # confirms everything, changes nothing
 | **Code** | Neovim (no plugins, own theme) · herdr · Claude Code · git · gh · mise · Colima + docker |
 | **Browser** | Firefox, themed and trimmed · uBlock Origin + Proton Pass · DRM on · telemetry off |
 | **Media** | mpv with every codec, HDR, smooth motion, streaming via yt-dlp · Transmission · LocalSend · Keka |
-| **Privacy** | ~115 Apple background services off (Siri, Apple Intelligence, analytics, ads, iCloud sync, Game Mode…) · Apple telemetry blocked |
+| **Privacy** | ~115 Apple background services off (Siri, Apple Intelligence, analytics, ads, iCloud sync, Game Mode…) · Apple telemetry blocked. On macOS 27 Apple re-enables its services at every boot, so there only the hosts block and settings apply |
 | **Security** | Firewall + stealth · LuLu outbound firewall · FileVault · no SSH / sharing / guest |
 | **Speed** | No animations, More Space display, raised file limits, Spotlight skips caches and build folders |
 | **Updates** | Nothing updates by itself. Run `update` when *you* want: apps, tools, malware definitions, macOS list |
