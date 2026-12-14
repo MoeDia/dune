@@ -1012,8 +1012,7 @@ put ~/.config/mpv/mpv.conf <<'EOF'
 # managed by mac-setup — the mpv build bundles FFmpeg: every common audio/video codec plays.
 # quality: Apple-silicon hardware decode + high-quality GPU scaling, smooth motion, HDR tone-mapping
 profile=high-quality
-vo=gpu-next
-gpu-api=auto
+vo=libmpv                 # macOS renderer (gpu-next needs Vulkan, which this build lacks: no picture)
 hwdec=auto-safe
 scale=ewa_lanczossharp
 cscale=ewa_lanczossharp
