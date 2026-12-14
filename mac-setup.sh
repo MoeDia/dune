@@ -1258,6 +1258,9 @@ if [[ -x $FF_BIN ]]; then
   pgrep -xq firefox && say "Firefox is open — quit and reopen it to load the theme"
 fi
 open -a LuLu
+# LuLu rules for Apple's own processes (dune's picks: telemetry/Siri/AI blocked, security + updates allowed).
+# LuLu takes rules only through its window, so the file is put in Downloads for a one-click import.
+[[ -f $KIT/lulu-rules.json ]] && cp -f $KIT/lulu-rules.json ~/Downloads/lulu-rules-dune.json
 sleep 3; open "x-apple.systempreferences:com.apple.LoginItems-Settings.extension" 2>/dev/null   # switch LuLu on here
 
 # ── 15. Apply and clean up ────────────────────────────────────────────────────
@@ -1274,7 +1277,7 @@ fi
 run_checks
 say "Finished in $((SECONDS/60))m $((SECONDS%60))s."
 say "Done → REBOOT (services + Game Mode take effect). Then the clicks macOS won't let a script do:"
-print "  • LuLu: switch it on in the settings page that opened"
+print "  • LuLu: switch it on in the settings page that opened, then LuLu › Rules › Import › Downloads/lulu-rules-dune.json"
 print "  • Click “Use Firefox” in the default-browser dialog"
 print "  • Proton Pass: sign in (Firefox › puzzle-piece button)"
 print "  • AeroSpace, AltTab, Maccy: click Allow for Accessibility when each first opens"
