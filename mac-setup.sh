@@ -29,12 +29,12 @@ trap 'print -P "\n%F{214}Stopped.%f Safe to re-run — every step skips what is 
 
 # ── Settings: what gets installed (edit here) ─────────────────────────────────
 CASKS=(ghostty firefox lulu claude-code localsend transmission desktoppr
-       font-commit-mono maccy keka alt-tab nikitabobko/tap/aerospace)
+       font-commit-mono maccy keka alt-tab iina nikitabobko/tap/aerospace)
 FORMULAE=(herdr neovim git duti defaultbrowser ripgrep fd displayplacer
           fzf zoxide eza bat git-delta lazygit btop gh jq fastfetch mise
           zsh-autosuggestions zsh-syntax-highlighting colima docker docker-compose ffmpeg yt-dlp)
-APPS=(Ghostty Firefox mpv LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
-BINS=(claude herdr nvim git rg fd fzf zoxide eza bat delta lazygit btop gh jq fastfetch mise colima docker ffmpeg yt-dlp mpv)  # checked on PATH
+APPS=(Ghostty Firefox IINA LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
+BINS=(claude herdr nvim git rg fd fzf zoxide eza bat delta lazygit btop gh jq fastfetch mise colima docker ffmpeg yt-dlp iina)  # checked on PATH
 
 # ── Apple background services to switch off ───────────────────────────────────
 # Each is disabled in launchd's override database (works with SIP on, survives
@@ -302,20 +302,7 @@ missing_formulae=(); for f in $FORMULAE; do brew list ${f:t}        &>/dev/null 
 (( ${#missing_casks} )) && { brew install --cask ${missing_casks[@]} || true; }
 for f in $missing_formulae; do brew list ${f:t} &>/dev/null        || retry brew install $f        || warn "formula ${f:t} failed"; done
 for c in $missing_casks; do brew list --cask ${c:t} &>/dev/null || retry brew install --cask $c || warn "cask ${c:t} failed"; done
-# mpv: Homebrew disabled the stolendata cask (not notarised). Same official build, fetched
-# directly and checksum-pinned (curl downloads carry no quarantine flag, so it just runs).
-MPV_URL=https://laboratory.stolendata.net/~djinn/mpv_osx/mpv-arm64-0.40.0.tar.gz
-MPV_SHA=3170fb709defebaba33e9755297d70dc3562220541de54fc3d494a8309ef1260
-if [[ ! -d /Applications/mpv.app ]]; then
-  if [[ $(uname -m) == arm64 ]]; then
-    MPV_TMP=$(mktemp -d)
-    if retry curl -fsSL -o $MPV_TMP/mpv.tgz $MPV_URL && print "$MPV_SHA  $MPV_TMP/mpv.tgz" | shasum -a 256 -c --status; then
-      tar -xzf $MPV_TMP/mpv.tgz -C $MPV_TMP && ditto $MPV_TMP/mpv-*/mpv.app /Applications/mpv.app || warn "mpv unpack failed"
-    else warn "mpv download failed or checksum mismatch — not installed"; fi
-    rm -rf "${MPV_TMP:?}"
-  else brew install mpv || warn "mpv failed"; fi
-fi
-[[ -x /Applications/mpv.app/Contents/MacOS/mpv ]] && ln -sf /Applications/mpv.app/Contents/MacOS/mpv $BREW/bin/mpv
+xattr -dr com.apple.quarantine /Applications/IINA.app 2>/dev/null   # Homebrew verified it; skip the "downloaded from the internet" prompt
 # make LaunchServices see the new apps right away (defaults, Dock, `open -a`)
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 for a in /Applications/*.app; do $LSREGISTER -f "$a" 2>/dev/null; done
@@ -493,7 +480,7 @@ for c in tl tr bl br; do defaults write $DOCK wvous-$c-corner -int 1; defaults w
 defaults write $DOCK persistent-others -array
 defaults write $DOCK persistent-apps -array
 for app in /Applications/Ghostty.app /Applications/Firefox.app  \
-           /Applications/mpv.app; do
+           /Applications/IINA.app; do
   [[ -d $app ]] && defaults write $DOCK persistent-apps -array-add \
     "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>$app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
 done
@@ -1007,65 +994,13 @@ defaults write com.lwouis.alt-tab-macos updatePolicy -int 0
 defaults write com.aone.keka SUEnableAutomaticChecks -bool false
 defaults write com.aone.keka SUAutomaticallyUpdate -bool false
 
-# ── 12. mpv ───────────────────────────────────────────────────────────────────
-put ~/.config/mpv/mpv.conf <<'EOF'
-# managed by mac-setup — the mpv build bundles FFmpeg: every common audio/video codec plays.
-# quality: Apple-silicon hardware decode + high-quality GPU scaling, smooth motion, HDR tone-mapping
-profile=high-quality
-vo=libmpv                 # macOS renderer (gpu-next needs Vulkan, which this build lacks: no picture)
-hwdec=auto-safe
-scale=ewa_lanczossharp
-cscale=ewa_lanczossharp
-dscale=mitchell
-deband=yes
-video-sync=display-resample
-interpolation=yes
-tscale=oversample
-target-colorspace-hint=yes
-tone-mapping=bt.2446a
-# audio: any channel layout, no clipping, more headroom
-audio-channels=auto-safe
-audio-normalize-downmix=yes
-volume=100
-volume-max=150
-# playback
-keep-open=yes
-save-position-on-quit=yes
-watch-later-options-remove=pause
-autofit-larger=80%x80%
-cache=yes
-demuxer-max-bytes=512MiB
-demuxer-readahead-secs=30
-# streaming: paste any video URL — yt-dlp fetches it (up to 4K, best audio)
-script-opts-append=ytdl_hook-ytdl_path=/opt/homebrew/bin/yt-dlp
-ytdl-format=bestvideo[height<=?2160]+bestaudio/best
-# subtitles + languages
-sub-auto=fuzzy
-sub-font="CommitMono"
-sub-font-size=40
-sub-border-size=2
-slang=en,eng
-alang=ja,jpn,en,eng
-# on-screen text
-osd-font="CommitMono"
-osd-font-size=26
-osd-color="#ECECF1"
-osd-border-color="#121216"
-osd-border-size=2
-osd-bar-h=1.5
-osd-duration=900
-screenshot-directory=~/Pictures/Screenshots
-screenshot-format=png
-EOF
-sed -i '' "s#/opt/homebrew/bin/yt-dlp#$BREW/bin/yt-dlp#" ~/.config/mpv/mpv.conf   # Intel Macs: /usr/local
-put ~/.config/mpv/script-opts/osc.conf <<'EOF'
-# managed by mac-setup
-layout=slimbottombar
-seekbarstyle=bar
-hidetimeout=700
-fadeduration=120
-title=${filename}
-EOF
+# ── 12. IINA (video player: mpv engine, native macOS, a "video" app so no Game Mode) ──
+IINA=com.colliderli.iina
+defaults write $IINA SUEnableAutomaticChecks -bool false       # no update checks
+defaults write $IINA SUAutomaticallyUpdate -bool false
+defaults write $IINA receiveBetaUpdate -bool false
+defaults write $IINA resumeLastPosition -bool true             # reopen where you stopped
+defaults write $IINA screenShotFolder -string "~/Pictures/Screenshots"
 
 # ── 13. Default apps and git ──────────────────────────────────────────────────
 say "Default apps"
@@ -1073,7 +1008,7 @@ bundle_id() { local a=/Applications/$1.app; [[ -d $a ]] && defaults read "$a/Con
 set_default() { local n=$1 id=$(bundle_id "$1"); shift; [[ -z $id ]] && { warn "$n not found for defaults"; return; }
            for e in "$@"; do duti -s "$id" "$e" all; done; }
 # public.mpeg-4 too: QuickTime keeps .mp4 unless the UTI itself is reassigned
-set_default mpv                    mp4 mkv mov avi webm m4v flv wmv mp3 flac wav m4a ogg opus aac public.mpeg-4 public.mpeg-4-audio
+set_default IINA                   mp4 mkv mov avi webm m4v flv wmv mp3 flac wav m4a ogg opus aac public.mpeg-4 public.mpeg-4-audio
 set_default Ghostty                command tool
 set_default Transmission           org.bittorrent.torrent        # the UTI: "torrent" as an extension fails (-50)
 TRANSMISSION_ID=$(bundle_id Transmission); [[ -n $TRANSMISSION_ID ]] && duti -s "$TRANSMISSION_ID" magnet

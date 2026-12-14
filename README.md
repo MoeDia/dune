@@ -36,7 +36,7 @@ zsh dune/mac-setup.sh --check     # confirms everything, changes nothing
 | **Terminal** | Ghostty · zsh with suggestions & highlighting · fzf, zoxide, eza, bat, ripgrep, fd, btop, lazygit, delta |
 | **Code** | Neovim (no plugins, own theme) · herdr · Claude Code · git · gh · mise · Colima + docker |
 | **Browser** | Firefox, themed and trimmed · uBlock Origin + Proton Pass · DRM on · telemetry off |
-| **Media** | mpv with every codec, HDR, smooth motion, streaming via yt-dlp · Transmission · LocalSend · Keka |
+| **Media** | IINA (every codec, HDR, Picture in Picture, no Game Mode) · yt-dlp · Transmission · LocalSend · Keka |
 | **Privacy** | ~115 Apple background services off (Siri, Apple Intelligence, analytics, ads, iCloud sync, Game Mode…) · Apple telemetry blocked. On macOS 27 Apple re-enables its services at every boot, so there only the hosts block and settings apply |
 | **Security** | Firewall + stealth · LuLu outbound firewall (ready-made rules for Apple processes) · FileVault · no SSH / sharing / guest |
 | **Speed** | No animations, More Space display, raised file limits, Spotlight skips caches and build folders |
@@ -48,10 +48,10 @@ zsh dune/mac-setup.sh --check     # confirms everything, changes nothing
 
 <table><tr>
 <td><img src="docs/render-3.png" alt="lazygit, fastfetch and the shell"></td>
-<td><img src="docs/render-4.png" alt="mpv, Transmission and LocalSend"></td>
+<td><img src="docs/render-4.png" alt="Video player, Transmission and LocalSend"></td>
 </tr><tr>
 <td align="center"><sub>lazygit · fastfetch · eza</sub></td>
-<td align="center"><sub>mpv · Transmission · LocalSend</sub></td>
+<td align="center"><sub>Transmission · LocalSend</sub></td>
 </tr></table>
 
 <sub>Renders of the finished setup at 1680×1050 (More Space).</sub>
