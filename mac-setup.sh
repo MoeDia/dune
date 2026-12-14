@@ -29,12 +29,12 @@ trap 'print -P "\n%F{214}Stopped.%f Safe to re-run — every step skips what is 
 
 # ── Settings: what gets installed (edit here) ─────────────────────────────────
 CASKS=(ghostty firefox lulu claude-code localsend transmission desktoppr
-       font-commit-mono maccy keka alt-tab iina nikitabobko/tap/aerospace)
+       font-commit-mono maccy keka alt-tab nikitabobko/tap/aerospace)
 FORMULAE=(herdr neovim git duti defaultbrowser ripgrep fd displayplacer
           fzf zoxide eza bat git-delta lazygit btop gh jq fastfetch mise
-          zsh-autosuggestions zsh-syntax-highlighting colima docker docker-compose ffmpeg yt-dlp)
-APPS=(Ghostty Firefox IINA LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
-BINS=(claude herdr nvim git rg fd fzf zoxide eza bat delta lazygit btop gh jq fastfetch mise colima docker ffmpeg yt-dlp iina)  # checked on PATH
+          zsh-autosuggestions zsh-syntax-highlighting colima docker docker-compose ffmpeg yt-dlp mpv)
+APPS=(Ghostty Firefox mpv LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
+BINS=(claude herdr nvim git rg fd fzf zoxide eza bat delta lazygit btop gh jq fastfetch mise colima docker ffmpeg yt-dlp mpv)  # checked on PATH
 
 # ── Apple background services to switch off ───────────────────────────────────
 # Each is disabled in launchd's override database (works with SIP on, survives
@@ -302,10 +302,62 @@ missing_formulae=(); for f in $FORMULAE; do brew list ${f:t}        &>/dev/null 
 (( ${#missing_casks} )) && { brew install --cask ${missing_casks[@]} || true; }
 for f in $missing_formulae; do brew list ${f:t} &>/dev/null        || retry brew install $f        || warn "formula ${f:t} failed"; done
 for c in $missing_casks; do brew list --cask ${c:t} &>/dev/null || retry brew install --cask $c || warn "cask ${c:t} failed"; done
-xattr -dr com.apple.quarantine /Applications/IINA.app 2>/dev/null   # Homebrew verified it; skip the "downloaded from the internet" prompt
 # make LaunchServices see the new apps right away (defaults, Dock, `open -a`)
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 for a in /Applications/*.app; do $LSREGISTER -f "$a" 2>/dev/null; done
+# mpv.app: a small launcher so Finder, the Dock and default-app settings can use Homebrew's mpv
+make_mpv_app() {   # /Applications/mpv.app → hands files to Homebrew's mpv
+  local app=/Applications/mpv.app tmp=$(mktemp -d) mpv=$BREW/bin/mpv
+  rm -rf $app
+  osacompile -o $app - <<OSA || return 1
+on run
+  do shell script "$mpv --player-operation-mode=pseudo-gui >/dev/null 2>&1 &"
+end run
+on open theFiles
+  set args to ""
+  repeat with f in theFiles
+    set args to args & " " & quoted form of POSIX path of f
+  end repeat
+  do shell script "$mpv --player-operation-mode=pseudo-gui -- " & args & " >/dev/null 2>&1 &"
+end open
+OSA
+  local pl=$app/Contents/Info.plist
+  $PLISTBUDDY -c "Set :CFBundleIdentifier io.mpv.app" -c "Set :CFBundleName mpv" $pl 2>/dev/null \
+    || $PLISTBUDDY -c "Add :CFBundleIdentifier string io.mpv.app" $pl
+  $PLISTBUDDY -c "Add :LSApplicationCategoryType string public.app-category.video" $pl
+  $PLISTBUDDY -c "Delete :CFBundleDocumentTypes" $pl 2>/dev/null
+  $PLISTBUDDY -c "Add :CFBundleDocumentTypes array" -c "Add :CFBundleDocumentTypes:0 dict" \
+    -c "Add :CFBundleDocumentTypes:0:CFBundleTypeRole string Viewer" \
+    -c "Add :CFBundleDocumentTypes:0:LSHandlerRank string Default" \
+    -c "Add :CFBundleDocumentTypes:0:LSItemContentTypes array" $pl
+  local i=0 u; for u in public.movie public.video public.audio public.mpeg-4 public.mpeg-4-audio com.apple.quicktime-movie \
+      public.mp3 public.avi org.matroska.mkv org.webmproject.webm org.xiph.flac com.microsoft.waveform-audio public.data; do
+    $PLISTBUDDY -c "Add :CFBundleDocumentTypes:0:LSItemContentTypes:$i string $u" $pl; ((i++)); done
+  # teach macOS the formats it has no type for (mkv, mka): otherwise they can't get a default app
+  $PLISTBUDDY -c "Delete :UTImportedTypeDeclarations" $pl 2>/dev/null
+  $PLISTBUDDY -c "Add :UTImportedTypeDeclarations array" $pl
+  local n=0 t; for t in org.matroska.mkv:mkv:public.movie org.matroska.mka:mka:public.audio; do
+    local k=":UTImportedTypeDeclarations:$n"
+    $PLISTBUDDY -c "Add $k dict" -c "Add $k:UTTypeIdentifier string ${t%%:*}" \
+      -c "Add $k:UTTypeConformsTo array" -c "Add $k:UTTypeConformsTo:0 string ${t##*:}" \
+      -c "Add $k:UTTypeTagSpecification dict" -c "Add $k:UTTypeTagSpecification:public.filename-extension array" \
+      -c "Add $k:UTTypeTagSpecification:public.filename-extension:0 string ${${t#*:}%%:*}" $pl; ((n++)); done
+  # icon: mpv's own artwork, rendered from its SVG
+  local svg=$BREW/opt/mpv/share/icons/hicolor/scalable/apps/mpv.svg
+  if [[ -f $svg ]] && qlmanage -t -s 1024 -o $tmp $svg >/dev/null 2>&1; then
+    mkdir -p $tmp/mpv.iconset
+    for s in 16 32 128 256 512; do
+      sips -z $s $s $tmp/mpv.svg.png --out $tmp/mpv.iconset/icon_${s}x${s}.png >/dev/null
+      sips -z $((s*2)) $((s*2)) $tmp/mpv.svg.png --out $tmp/mpv.iconset/icon_${s}x${s}@2x.png >/dev/null
+    done
+    iconutil -c icns $tmp/mpv.iconset -o $app/Contents/Resources/applet.icns \
+      && rm -f $app/Contents/Resources/Assets.car && $PLISTBUDDY -c "Delete :CFBundleIconName" $pl 2>/dev/null
+  fi
+  rm -rf $tmp
+  codesign --force --deep -s - $app 2>/dev/null                    # re-sign after editing (ad hoc, local)
+  $LSREGISTER -f $app
+}
+[[ -x $BREW/bin/mpv ]] && { make_mpv_app || warn "mpv.app not built — play files with: mpv FILE"; }
 
 # ── 3. Remove Apple apps ──────────────────────────────────────────────────────
 # Only the removable ones — Safari, Mail, Music and co. live on the sealed system volume.
@@ -480,7 +532,7 @@ for c in tl tr bl br; do defaults write $DOCK wvous-$c-corner -int 1; defaults w
 defaults write $DOCK persistent-others -array
 defaults write $DOCK persistent-apps -array
 for app in /Applications/Ghostty.app /Applications/Firefox.app  \
-           /Applications/IINA.app; do
+           /Applications/mpv.app; do
   [[ -d $app ]] && defaults write $DOCK persistent-apps -array-add \
     "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>$app</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
 done
@@ -994,13 +1046,67 @@ defaults write com.lwouis.alt-tab-macos updatePolicy -int 0
 defaults write com.aone.keka SUEnableAutomaticChecks -bool false
 defaults write com.aone.keka SUAutomaticallyUpdate -bool false
 
-# ── 12. IINA (video player: mpv engine, native macOS, a "video" app so no Game Mode) ──
-IINA=com.colliderli.iina
-defaults write $IINA SUEnableAutomaticChecks -bool false       # no update checks
-defaults write $IINA SUAutomaticallyUpdate -bool false
-defaults write $IINA receiveBetaUpdate -bool false
-defaults write $IINA resumeLastPosition -bool true             # reopen where you stopped
-defaults write $IINA screenShotFolder -string "~/Pictures/Screenshots"
+# ── 12. mpv (Homebrew build: Vulkan on Metal + VideoToolbox, tuned for Apple silicon) ──
+# The old stolendata mpv.app had no Vulkan (no picture with gpu-next) and called itself a game
+# (Game Mode in fullscreen). The Homebrew formula has both fixed; a tiny mpv.app opens files from
+# Finder/Dock and declares itself a video app.
+put ~/.config/mpv/mpv.conf <<'EOF'
+# managed by mac-setup — mpv bundles FFmpeg: every common audio/video codec plays.
+# video: Metal (via Vulkan) + hardware decode; sharp but light scaling that an M1 Air keeps up with
+vo=gpu-next
+gpu-api=vulkan
+hwdec=videotoolbox
+scale=spline36
+cscale=spline36
+dscale=mitchell
+deband=no
+video-sync=audio
+interpolation=no
+target-colorspace-hint=yes
+tone-mapping=auto
+# audio: any channel layout, no clipping, more headroom
+audio-channels=auto-safe
+audio-normalize-downmix=yes
+volume=100
+volume-max=150
+# playback
+keep-open=yes
+save-position-on-quit=yes
+watch-later-options-remove=pause
+autofit-larger=80%x80%
+cache=yes
+demuxer-max-bytes=256MiB
+demuxer-readahead-secs=20
+# streaming: paste any video URL — yt-dlp fetches it (up to 4K, best audio)
+script-opts-append=ytdl_hook-ytdl_path=/opt/homebrew/bin/yt-dlp
+ytdl-format=bestvideo[height<=?2160]+bestaudio/best
+# subtitles + languages
+sub-auto=fuzzy
+sub-font="CommitMono"
+sub-font-size=40
+sub-border-size=2
+slang=en,eng
+alang=ja,jpn,en,eng
+# on-screen text
+osd-font="CommitMono"
+osd-font-size=26
+osd-color="#ECECF1"
+osd-border-color="#121216"
+osd-border-size=2
+osd-bar-h=1.5
+osd-duration=900
+screenshot-directory=~/Pictures/Screenshots
+screenshot-format=png
+EOF
+sed -i '' "s#/opt/homebrew/bin/yt-dlp#$BREW/bin/yt-dlp#" ~/.config/mpv/mpv.conf   # Intel Macs: /usr/local
+put ~/.config/mpv/script-opts/osc.conf <<'EOF'
+# managed by mac-setup
+layout=slimbottombar
+seekbarstyle=bar
+hidetimeout=700
+fadeduration=120
+title=${filename}
+EOF
 
 # ── 13. Default apps and git ──────────────────────────────────────────────────
 say "Default apps"
@@ -1008,7 +1114,7 @@ bundle_id() { local a=/Applications/$1.app; [[ -d $a ]] && defaults read "$a/Con
 set_default() { local n=$1 id=$(bundle_id "$1"); shift; [[ -z $id ]] && { warn "$n not found for defaults"; return; }
            for e in "$@"; do duti -s "$id" "$e" all; done; }
 # public.mpeg-4 too: QuickTime keeps .mp4 unless the UTI itself is reassigned
-set_default IINA                   mp4 mkv mov avi webm m4v flv wmv mp3 flac wav m4a ogg opus aac public.mpeg-4 public.mpeg-4-audio
+set_default mpv                    mp4 org.matroska.mkv mkv mov avi webm m4v flv wmv mp3 flac wav m4a ogg opus aac public.mpeg-4 public.mpeg-4-audio
 set_default Ghostty                command tool
 set_default Transmission           org.bittorrent.torrent        # the UTI: "torrent" as an extension fails (-50)
 TRANSMISSION_ID=$(bundle_id Transmission); [[ -n $TRANSMISSION_ID ]] && duti -s "$TRANSMISSION_ID" magnet
