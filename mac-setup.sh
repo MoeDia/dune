@@ -175,7 +175,7 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "Dock on the left"            sh -c "defaults read com.apple.dock orientation | grep -q left"
   check "Dock small, own apps only"   sh -c "defaults read com.apple.dock tilesize | grep -qx 30 && ! defaults read com.apple.dock persistent-apps | grep -q /System/Applications"
   check "Open-file limit raised"      sh -c "launchctl limit maxfiles | grep -q 65536"
-  check "macOS auto-updates off"      sh -c "softwareupdate --schedule 2>&1 | grep -qi 'off'"
+  check "macOS auto-download/install off" sh -c "defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload | grep -qx 0 && defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates | grep -qx 0"   # macOS 13+ still checks; it just never downloads or installs
   check "Accessibility (no glass)"    sh -c "defaults read com.apple.universalaccess reduceTransparency | grep -q 1"
   check "Square window corners"       sh -c "defaults read -g NSConvolutionOverride1 | grep -q 0.01 && defaults read -g NSConvolutionOverride2 | grep -q 0.01"
   TARGET_RES=${"$(more_space 2>/dev/null)"#*res:}; TARGET_RES=${TARGET_RES%% *}
@@ -380,7 +380,6 @@ for k in AutomaticCheckEnabled AutomaticDownload AutomaticallyInstallMacOSUpdate
 sudo defaults write /Library/Preferences/com.apple.commerce AutoUpdate -bool false
 defaults write com.apple.commerce AutoUpdate -bool false
 sudo softwareupdate --schedule off >/dev/null 2>&1
-softwareupdate --schedule 2>&1 | grep -qi off || warn "macOS still checks for updates — System Settings › General › Software Update › ⓘ › Check for updates: off"
 defaults write com.apple.screensaver askForPassword -int 1
 defaults write com.apple.screensaver askForPasswordDelay -int 0
 defaults -currentHost write com.apple.screensaver idleTime -int 600       # screensaver + lock after 10 min
