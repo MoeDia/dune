@@ -3823,5 +3823,130 @@
     ]
    }
   }
+ ],
+ "com.apple.weather.widget": [
+  {
+   "key": "com.apple.weather.widget",
+   "uuid": "C9480E76-06F6-4FC8-BA24-0B6F44D0ED29",
+   "path": "/System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex",
+   "name": "WeatherWidget",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:39:01+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.weather.widget",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.ctcategories.service": [
+  {
+   "key": "com.apple.ctcategories.service",
+   "uuid": "972F16F9-51D7-425F-86E7-C27B46DA4206",
+   "path": "/System/Library/PrivateFrameworks/Categories.framework/Versions/A/XPCServices/CategoriesService.xpc",
+   "name": "CategoriesService",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:38:59+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.ctcategories.service",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.storekitagent": [
+  {
+   "key": "com.apple.storekitagent",
+   "uuid": "E0770812-2C92-48B4-BF63-F53FF364339C",
+   "path": "/System/Library/Frameworks/StoreKit.framework/Support/storekitagent",
+   "name": "storekitagent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T00:19:31+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.storekitagent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.webprivacyd": [
+  {
+   "key": "com.apple.webprivacyd",
+   "uuid": "13412163-83FE-4749-93A4-2D919AC0EA94",
+   "path": "/System/Library/PrivateFrameworks/WebPrivacy.framework/Versions/A/webprivacyd",
+   "name": "webprivacyd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T00:11:09+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.webprivacyd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.helpviewer": [
+  {
+   "key": "com.apple.helpviewer",
+   "uuid": "49927851-766D-493B-96BC-B7FEFB33D836",
+   "path": "/System/Applications/Tips.app",
+   "name": "Tips",
+   "endpointAddr": "*",
+   "creation": "2026-12-14T21:53:39+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.helpviewer",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
  ]
 }
