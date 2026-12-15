@@ -1101,9 +1101,12 @@ EOF
 sed -i '' "s#/opt/homebrew/bin/yt-dlp#$BREW/bin/yt-dlp#" ~/.config/mpv/mpv.conf   # Intel Macs: /usr/local
 put ~/.config/mpv/script-opts/osc.conf <<'EOF'
 # managed by mac-setup
-layout=slimbottombar
+layout=bottombar
+vidscale=no
+scalewindowed=1.2
+scalefullscreen=1.6
 seekbarstyle=bar
-hidetimeout=700
+hidetimeout=1500
 fadeduration=120
 title=${filename}
 EOF
