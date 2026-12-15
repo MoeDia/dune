@@ -729,6 +729,7 @@ EOF
 put ~/.zshrc <<EOF
 # managed by mac-setup — personal additions go in ~/.zshrc.local
 eval "\$($BREW/bin/brew shellenv)"
+export PATH="\$HOME/.local/bin:\$PATH"            # your own tools (claude-sessions, pipx, …)
 export HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1 HOMEBREW_NO_AUTO_UPDATE=1 DISABLE_AUTOUPDATER=1
 export EDITOR=nvim VISUAL=nvim PAGER=less LESS=-RFX
 export CLICOLOR=1 LSCOLORS=gxfxcxdxbxegedabagacad
