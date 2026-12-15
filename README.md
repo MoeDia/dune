@@ -2,7 +2,7 @@
 
 # dune
 
-**A tight, fast, private macOS — set up in one command.**
+**A tight, fast, private macOS in one command.**
 
 Coral on charcoal · square windows · no Liquid Glass · no Apple bloat · no surprise updates
 
@@ -12,35 +12,35 @@ Coral on charcoal · square windows · no Liquid Glass · no Apple bloat · no s
 
 ## Install
 
-On a **fresh** macOS 26 (Tahoe) or 27 Mac, Apple silicon:
+On a **fresh** macOS 26 or 27 Mac with Apple silicon:
 
 ```bash
 git clone https://github.com/MoeDia/dune.git && zsh dune/mac-setup.sh
 ```
 
-That's it. You'll only ever **click a button or type your password** — the script does the rest, then offers to reboot. Afterwards:
+You only click buttons and type your password. When it's done, reboot, then confirm:
 
 ```bash
-zsh dune/mac-setup.sh --check     # confirms everything, changes nothing
+zsh dune/mac-setup.sh --check     # changes nothing
 ```
-
-> The included `wallpaper.png` is set automatically — swap in your own to change it, or delete it for plain charcoal.
 
 ## What you get
 
 | | |
 |---|---|
-| **Look** | Dark, coral accent, square window corners, Increase Contrast, no transparency, Commit Mono everywhere |
-| **Bars** | Menu bar and Dock auto-hide · Dock on the left, small, smooth · clock with seconds, nothing else |
-| **Windows** | [AeroSpace](https://github.com/nikitabobko/AeroSpace) tiling with gaps · AltTab · Maccy clipboard |
-| **Terminal** | Ghostty · zsh with suggestions & highlighting · fzf, zoxide, eza, bat, ripgrep, fd, btop, lazygit, delta |
-| **Code** | Neovim (no plugins, own theme) · herdr · Claude Code · git · gh · mise · Colima + docker |
-| **Browser** | Firefox, themed and trimmed · uBlock Origin + Proton Pass · DRM on · telemetry off |
-| **Media** | mpv (Homebrew build: every codec, Metal + hardware decode, HDR, no Game Mode) · streaming via yt-dlp · Syncplay (watch together) · Transmission · LocalSend · Keka |
-| **Privacy** | ~115 Apple background services off (Siri, Apple Intelligence, analytics, ads, iCloud sync, Game Mode…) · Apple telemetry blocked. On macOS 27 Apple switches its services back on at boot, so the LuLu rules block their network access instead |
-| **Security** | Firewall + stealth · LuLu outbound firewall (150+ ready-made rules for Apple processes) · FileVault · no SSH / sharing / guest |
-| **Speed** | No animations, More Space display, raised file limits, Spotlight skips caches and build folders |
-| **Updates** | Nothing updates by itself. Run `update` when *you* want: apps, tools, malware definitions, macOS list |
+| **Look** | Dark, coral accent, square corners, no transparency, Commit Mono |
+| **Bars** | Menu bar and Dock auto-hide · Dock on the left · clock with seconds |
+| **Windows** | [AeroSpace](https://github.com/nikitabobko/AeroSpace) tiling · AltTab · Maccy clipboard |
+| **Terminal** | Ghostty · zsh · fzf, zoxide, eza, bat, ripgrep, fd, btop, lazygit, delta |
+| **Code** | Neovim · herdr · Claude Code · git · gh · mise · Colima + docker |
+| **Browser** | Firefox, themed · uBlock Origin + Proton Pass · telemetry off |
+| **Media** | mpv (every codec, hardware decode, HDR) · yt-dlp · Syncplay · Transmission · LocalSend · Keka |
+| **Privacy** | ~115 Apple services off (Siri, Apple Intelligence, analytics, ads, iCloud…) · telemetry hosts blocked |
+| **Security** | Firewall + stealth · LuLu with 160+ rules for Apple processes · FileVault · no SSH or sharing |
+| **Speed** | No animations · More Space display · Spotlight skips caches and build folders |
+| **Updates** | Nothing updates by itself. Run `update` when you want to |
+
+**macOS 27:** Apple turns its services back on at every boot. The LuLu rules cut their network access instead. After setup, import them: LuLu › Rules › Import › `~/Downloads/lulu-rules-dune.json`.
 
 ## Screens
 
@@ -48,30 +48,27 @@ zsh dune/mac-setup.sh --check     # confirms everything, changes nothing
 
 <table><tr>
 <td><img src="docs/render-3.png" alt="lazygit, fastfetch and the shell"></td>
-<td><img src="docs/render-4.png" alt="Video player, Transmission and LocalSend"></td>
+<td><img src="docs/render-4.png" alt="mpv and LocalSend"></td>
 </tr><tr>
 <td align="center"><sub>lazygit · fastfetch · eza</sub></td>
-<td align="center"><sub>Transmission · LocalSend</sub></td>
+<td align="center"><sub>mpv · LocalSend</sub></td>
 </tr></table>
 
-<sub>Renders of the finished setup at 1680×1050 (More Space).</sub>
+## Keys
 
-## Cheat sheet
-
-The essentials — the full one lands in `~/quickstart.html` after setup.
+The full cheat sheet lands in `~/quickstart.html`.
 
 | Keys | |
 |---|---|
-| `⌥ H J K L` · `⌥⇧ H J K L` | focus · move windows |
+| `⌥ H J K L` · `⌥⇧ H J K L` | focus · move window |
 | `⌥ 1–5` · `⌥⇧ 1–5` | switch · send to workspace |
 | `⌘ D` · `⇧⌘ D` | split terminal right · down |
-| `⌃ R` · `cd proj` | fuzzy history · jump to any folder |
+| `⌃ R` · `cd proj` | fuzzy history · jump to a folder |
 | `⇧⌘ C` · `⌥ ⇥` | clipboard history · window switcher |
-| `update` | update everything, by hand |
 
 ## Make it yours
 
-Everything installed lives in two lists at the top of [`mac-setup.sh`](mac-setup.sh) — `CASKS` and `FORMULAE`. Add, remove, re-run. Personal shell tweaks go in `~/.zshrc.local`, which is never touched.
+Apps are listed in `CASKS` and `FORMULAE` at the top of [`mac-setup.sh`](mac-setup.sh): edit and re-run. Swap `wallpaper.png` for your own. Shell additions go in `~/.zshrc.local`, which setup never touches.
 
 ## Undo
 
@@ -83,10 +80,6 @@ Turns Apple services back on and removes the hosts block, Firefox policies, squa
 
 ## Credits
 
-**Wallpaper** — *Silent Hill 3* (Heather Mason) inspired artwork, found on [Wallhaven #qroy2d](https://wallhaven.cc/w/qroy2d), uploaded by **Cyb3RPh30nix**. The original artist isn't listed there; if it's yours, open an issue and it'll be credited properly or removed. The wallpaper is not covered by the MIT license.
+**Wallpaper:** *Silent Hill 3*-inspired artwork from [Wallhaven #qroy2d](https://wallhaven.cc/w/qroy2d), uploaded by **Cyb3RPh30nix**, cropped to 16:10. The original artist isn't listed; if it's yours, open an issue to have it credited or removed. Not covered by the MIT license.
 
-**Video still** — *Big Buck Bunny* © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-
-Fonts, apps and tools belong to their authors — see the links in the table above.
-
-<div align="center"><sub>MIT (code only) · built for a fresh Mac · safe to re-run</sub></div>
+<div align="center"><sub>MIT (code only)</sub></div>

@@ -496,7 +496,10 @@ c=lambda t,d:struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d))
 open(sys.argv[1],"wb").write(b"\x89PNG\r\n\x1a\n"+c(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+c(b"IDAT",zlib.compress(row*h))+c(b"IEND",b""))' "$WALLPAPER"
 fi
 DESKTOPPR=/usr/local/bin/desktoppr   # installed by its pkg here on every Mac
-[[ -x $DESKTOPPR ]] && $DESKTOPPR "$WALLPAPER" && $DESKTOPPR scale fill || warn "wallpaper not set (desktoppr missing)"
+if [[ -x $DESKTOPPR ]]; then
+  $DESKTOPPR "$WALLPAPER" && $DESKTOPPR scale fill || warn "wallpaper not set"
+  killall WallpaperAgent 2>/dev/null          # macOS caches the picture by file name: reload a changed one
+else warn "wallpaper not set (desktoppr missing)"; fi
 
 # Display: built-in screen at its largest HiDPI mode ("More Space") — smaller UI, more on screen
 if command -v displayplacer >/dev/null; then
