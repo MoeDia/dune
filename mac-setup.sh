@@ -1088,7 +1088,6 @@ sub-border-size=2
 slang=en,eng
 alang=ja,jpn,en,eng
 # on-screen text
-osd-font="CommitMono"
 osd-font-size=26
 osd-color="#ECECF1"
 osd-border-color="#121216"
