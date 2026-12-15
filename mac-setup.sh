@@ -33,12 +33,13 @@ CASKS=(ghostty firefox lulu claude-code localsend transmission desktoppr
 FORMULAE=(herdr neovim git duti defaultbrowser ripgrep fd displayplacer
           fzf zoxide eza bat git-delta lazygit btop gh jq fastfetch mise
           zsh-autosuggestions zsh-syntax-highlighting colima docker docker-compose ffmpeg yt-dlp mpv)
-APPS=(Ghostty Firefox mpv LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
+APPS=(Ghostty Firefox mpv Syncplay LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
 BINS=(claude herdr nvim git rg fd fzf zoxide eza bat delta lazygit btop gh jq fastfetch mise colima docker ffmpeg yt-dlp mpv)  # checked on PATH
 
 # ── Apple background services to switch off ───────────────────────────────────
-# Each is disabled in launchd's override database (works with SIP on, survives
-# reboots and updates, fully reversible:  zsh mac-setup.sh --undo).
+# Each is disabled in launchd's override database (fully reversible:  zsh mac-setup.sh --undo).
+# macOS 26 keeps these across reboots; macOS 27 re-enables Apple services at boot (SIP), so there
+# lulu-rules.json is what actually silences them: it blocks every one of these processes.
 # Kept ON deliberately: CloudKit (cloudd, XProtect updates), Apple account, App Store + softwareupdated (manual
 # updates), Spotlight, mobileassetd, media keys (mediaremoted), clipboard sharing daemons, logging (diagnosticd),
 # game controllers (gamecontrollerd), power management (coreduetd), Photos library.
@@ -158,7 +159,7 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "FileVault on"                sh -c "fdesetup isactive | grep -q true"
   local nd=$(services_disabled)
   if (( OS_MAJOR >= 27 )); then   # macOS 27 drops launchd overrides for Apple services at reboot (SIP)
-    print -P "  %F{8}–%f Apple services off: $nd/${#SERVICES} — macOS 27 re-enables them at boot; hosts block + settings still apply"
+    print -P "  %F{8}–%f Apple services off: $nd/${#SERVICES} — macOS 27 re-enables them at boot; the LuLu rules block their network access"
   else
     check "Apple services off ($nd/${#SERVICES})" test $nd -ge $(( ${#SERVICES} * 9 / 10 ))
     check "Game overlay disabled"     sh -c "launchctl print-disabled gui/$UID | grep -q '\"com.apple.GameOverlayUI\" => disabled'"
@@ -181,6 +182,9 @@ run_checks() {   # read-only checklist — reports, changes nothing
   TARGET_RES=${"$(more_space 2>/dev/null)"#*res:}; TARGET_RES=${TARGET_RES%% *}
   check "More Space resolution"       sh -c "displayplacer list | grep -q 'res:$TARGET_RES .*current mode'"
   check "Wallpaper in place"          test -f ~/Pictures/wallpaper.png
+  check "mpv is the default player"   sh -c "duti -x mp4 | grep -q mpv.app && duti -x mkv | grep -q mpv.app"
+  check "Syncplay uses mpv"           grep -q "playerpath = .*/bin/mpv" ~/.config/syncplay.ini
+  check "LuLu running"                pgrep -xq LuLu
   if has_full_disk_access; then     # these two read protected folders: without FDA they'd fail falsely
     check "Spotlight exclusions"      sudo sh -c "/usr/libexec/PlistBuddy -c 'Print :Exclusions' $SPOTLIGHT_CFG | grep -q Caches"
     local ffp ffmiss=0; for ffp in "${(@f)$(ff_profiles)}"; do [[ -z $ffp || -f $ffp/chrome/userChrome.css ]] || ((ffmiss++)); done
@@ -358,6 +362,20 @@ OSA
   $LSREGISTER -f $app
 }
 [[ -x $BREW/bin/mpv ]] && { make_mpv_app || warn "mpv.app not built — play files with: mpv FILE"; }
+# Syncplay (watch in sync with friends, drives mpv): Homebrew disabled its cask because the app is
+# ad-hoc signed. Same official release, fetched from GitHub and checksum-pinned.
+SYNCPLAY_URL=https://github.com/Syncplay/syncplay/releases/download/v1.7.6/Syncplay_1.7.6.dmg
+SYNCPLAY_SHA=b027d9ba402953db9fe66f2d3770d16e500f1f6ac7e5a5a6e9552310fe9febb7
+if [[ ! -d /Applications/Syncplay.app ]]; then
+  SP_TMP=$(mktemp -d)
+  if retry curl -fsSL -o $SP_TMP/syncplay.dmg $SYNCPLAY_URL && print "$SYNCPLAY_SHA  $SP_TMP/syncplay.dmg" | shasum -a 256 -c --status; then
+    hdiutil attach -nobrowse -quiet -readonly -mountpoint $SP_TMP/mnt $SP_TMP/syncplay.dmg \
+      && ditto $SP_TMP/mnt/Syncplay.app /Applications/Syncplay.app || warn "Syncplay unpack failed"
+    hdiutil detach -quiet $SP_TMP/mnt 2>/dev/null
+  else warn "Syncplay download failed or checksum mismatch — not installed"; fi
+  rm -rf "${SP_TMP:?}"
+fi
+xattr -dr com.apple.quarantine /Applications/Syncplay.app 2>/dev/null   # verified above; opens without a Gatekeeper prompt
 
 # ── 3. Remove Apple apps ──────────────────────────────────────────────────────
 # Only the removable ones — Safari, Mail, Music and co. live on the sealed system volume.
@@ -499,7 +517,7 @@ for k in Bluetooth AirDrop Display Sound NowPlaying FocusModes ScreenMirroring U
   defaults -currentHost write com.apple.controlcenter $k -int 24          # 24 = hidden
 done
 for k in Bluetooth AirDrop Display Sound NowPlaying FocusModes ScreenMirroring UserSwitcher StageManager KeyboardBrightness; do
-  defaults write com.apple.controlcenter "NSStatusItem Visible $k" -bool false     # macOS 26 key
+  defaults write com.apple.controlcenter "NSStatusItem Visible $k" -bool false     # macOS 26+ key
 done
 defaults -currentHost write com.apple.controlcenter WiFi -int 18          # 18 = shown
 defaults -currentHost write com.apple.controlcenter Battery -int 18
@@ -1109,6 +1127,18 @@ hidetimeout=1500
 fadeduration=120
 title=${filename}
 EOF
+# Syncplay: plays through Homebrew's mpv; shares only hashes of file names/sizes; no update checks
+put ~/.config/syncplay.ini <<EOF
+; managed by mac-setup
+[client_settings]
+playerpath = $BREW/bin/mpv
+filenameprivacymode = SendHashed
+filesizeprivacymode = SendHashed
+
+[general]
+checkforupdatesautomatically = False
+EOF
+defaults write com.syncplay.PlayerList PlayerList.PlayerList -array $BREW/bin/mpv
 
 # ── 13. Default apps and git ──────────────────────────────────────────────────
 say "Default apps"
@@ -1317,11 +1347,12 @@ fi
 # ── 16. Verify and finish ─────────────────────────────────────────────────────
 run_checks
 say "Finished in $((SECONDS/60))m $((SECONDS%60))s."
-say "Done → REBOOT (services + Game Mode take effect). Then the clicks macOS won't let a script do:"
+say "Done → REBOOT. Then the clicks macOS won't let a script do:"
 print "  • LuLu: switch it on in the settings page that opened, then LuLu › Rules › Import › Downloads/lulu-rules-dune.json"
 print "  • Click “Use Firefox” in the default-browser dialog"
 print "  • Proton Pass: sign in (Firefox › puzzle-piece button)"
 print "  • AeroSpace, AltTab, Maccy: click Allow for Accessibility when each first opens"
+print "  • Maccy: menu bar icon › Settings › Launch at login (so ⇧⌘C works after a restart)"
 print "  • Cheat sheet: ~/quickstart.html (open in Firefox now)"
 print "  • Finder sidebar: drag out what you don't use (macOS no longer lets scripts edit it)"
 print "  • After the reboot, confirm everything:  zsh ${(D)KIT}/mac-setup.sh --check"

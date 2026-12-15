@@ -1223,5 +1223,2605 @@
     ]
    }
   }
+ ],
+ "com.apple.gamepolicyd": [
+  {
+   "key": "com.apple.gamepolicyd",
+   "uuid": "708EF13A-F7BB-459B-863B-D64A770FCAD1",
+   "path": "/usr/libexec/gamepolicyd",
+   "name": "gamepolicyd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.gamepolicyd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.GamePolicyAgent": [
+  {
+   "key": "com.apple.GamePolicyAgent",
+   "uuid": "8F2963C2-7722-4C9D-A6F3-5A0851104F13",
+   "path": "/usr/libexec/GamePolicyAgent",
+   "name": "GamePolicyAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.GamePolicyAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.gamesaved": [
+  {
+   "key": "com.apple.gamesaved",
+   "uuid": "EF92530D-B1D3-4B2C-B88C-9D1C422DEEDD",
+   "path": "/usr/libexec/gamesaved",
+   "name": "gamesaved",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.gamesaved",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.Siri": [
+  {
+   "key": "com.apple.Siri",
+   "uuid": "A935DE81-74FB-4FB9-972A-75895B83E7EA",
+   "path": "/System/Library/CoreServices/Siri.app",
+   "name": "Siri",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.Siri",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.assistant_service": [
+  {
+   "key": "com.apple.assistant_service",
+   "uuid": "E714B89B-10E0-40D8-A23E-EB036B635871",
+   "path": "/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistant_service",
+   "name": "assistant_service",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.assistant_service",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.assistant_cdmd": [
+  {
+   "key": "com.apple.assistant_cdmd",
+   "uuid": "281B28A6-9076-4924-BADA-4DAC82CF55B9",
+   "path": "/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd",
+   "name": "assistant_cdmd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.assistant_cdmd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.siriactionsd": [
+  {
+   "key": "com.apple.siriactionsd",
+   "uuid": "43FB28CB-5CB9-4CD7-A6AF-2FB1C789D275",
+   "path": "/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd",
+   "name": "siriactionsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.siriactionsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.siriinferenced": [
+  {
+   "key": "com.apple.siriinferenced",
+   "uuid": "B577E1D1-7DC3-4B5A-ACEC-D5BAC2F91FDF",
+   "path": "/System/Library/PrivateFrameworks/SiriInference.framework/Versions/A/siriinferenced",
+   "name": "siriinferenced",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.siriinferenced",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.siriknowledged": [
+  {
+   "key": "com.apple.siriknowledged",
+   "uuid": "E9089674-1808-4250-BF20-541FFEE17589",
+   "path": "/usr/libexec/siriknowledged",
+   "name": "siriknowledged",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.siriknowledged",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.sirittsd": [
+  {
+   "key": "com.apple.sirittsd",
+   "uuid": "6D4DA802-8600-4C56-A9D3-C7D7F6457D39",
+   "path": "/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd",
+   "name": "sirittsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.sirittsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.SiriTTSTrainingAgent": [
+  {
+   "key": "com.apple.SiriTTSTrainingAgent",
+   "uuid": "77AD00BD-2165-4348-9AD3-5A9FCC1D7A74",
+   "path": "/System/Library/PrivateFrameworks/SiriTTSTraining.framework/SiriTTSTrainingAgent",
+   "name": "SiriTTSTrainingAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.SiriTTSTrainingAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.intelligenceplatformd": [
+  {
+   "key": "com.apple.intelligenceplatformd",
+   "uuid": "D5793187-D07A-4BB0-96B1-BEC70BDFBE84",
+   "path": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd",
+   "name": "intelligenceplatformd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.intelligenceplatformd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.intelligenceflow.intelligencecontextd": [
+  {
+   "key": "com.apple.intelligenceflow.intelligencecontextd",
+   "uuid": "0AB370BF-D40F-4F7B-A900-D8A1340EC70A",
+   "path": "/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/Versions/A/intelligencecontextd",
+   "name": "intelligencecontextd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.intelligenceflow.intelligencecontextd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.intelligenceflow.intelligenceflowd": [
+  {
+   "key": "com.apple.intelligenceflow.intelligenceflowd",
+   "uuid": "46CC4506-9273-465D-8BE2-A49B9B2CCBA7",
+   "path": "/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/Versions/A/intelligenceflowd",
+   "name": "intelligenceflowd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.intelligenceflow.intelligenceflowd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.intelligencetasksd": [
+  {
+   "key": "com.apple.intelligencetasksd",
+   "uuid": "8F2BC985-E377-4DA3-8E09-2674F6D816D0",
+   "path": "/System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/Support/intelligencetasksd",
+   "name": "intelligencetasksd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.intelligencetasksd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.GenerativeFunctions.generativeexperiencesd": [
+  {
+   "key": "com.apple.GenerativeFunctions.generativeexperiencesd",
+   "uuid": "7546247A-60BA-4237-BF44-2A3A41D582A5",
+   "path": "/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd",
+   "name": "generativeexperiencesd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.GenerativeFunctions.generativeexperiencesd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.callintelligenced": [
+  {
+   "key": "com.apple.callintelligenced",
+   "uuid": "FD3712C9-A9D7-4A8D-B510-4CA04447BE91",
+   "path": "/System/Library/PrivateFrameworks/CallIntelligence.framework/callintelligenced",
+   "name": "callintelligenced",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.callintelligenced",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.suggestd": [
+  {
+   "key": "com.apple.suggestd",
+   "uuid": "3A0F21A4-69DB-4904-82AE-E648DCDAC0CC",
+   "path": "/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd",
+   "name": "suggestd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.suggestd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.parsec-fbf": [
+  {
+   "key": "com.apple.parsec-fbf",
+   "uuid": "FD1A1B69-35C1-4B39-A285-820A5605AFEB",
+   "path": "/System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf",
+   "name": "parsec-fbf",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.parsec-fbf",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.knowledge-agent": [
+  {
+   "key": "com.apple.knowledge-agent",
+   "uuid": "18B7785E-796C-4A32-99C2-FEDBAA429E29",
+   "path": "/usr/libexec/knowledge-agent",
+   "name": "knowledge-agent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.knowledge-agent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.knowledgeconstructiond": [
+  {
+   "key": "com.apple.knowledgeconstructiond",
+   "uuid": "62126313-A228-469F-9151-C6805B13308A",
+   "path": "/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/knowledgeconstructiond",
+   "name": "knowledgeconstructiond",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.knowledgeconstructiond",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.spotlightknowledged": [
+  {
+   "key": "com.apple.spotlightknowledged",
+   "uuid": "690B4711-5D81-4FFC-A62C-1D9BADB2D6A7",
+   "path": "/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged",
+   "name": "spotlightknowledged",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.spotlightknowledged",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.spotlightknowledged.importer": [
+  {
+   "key": "com.apple.spotlightknowledged.importer",
+   "uuid": "ECFC0BB5-D319-42A7-A2E2-7412A1FBCE71",
+   "path": "/usr/libexec/spotlightknowledged.importer",
+   "name": "spotlightknowledged.importer",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.spotlightknowledged.importer",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.spotlightknowledged.updater": [
+  {
+   "key": "com.apple.spotlightknowledged.updater",
+   "uuid": "1BFF31FB-0A36-4D99-B3D7-106F5E853EF5",
+   "path": "/usr/libexec/spotlightknowledged.updater",
+   "name": "spotlightknowledged.updater",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.spotlightknowledged.updater",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.analyticsd": [
+  {
+   "key": "com.apple.analyticsd",
+   "uuid": "FC5BE0F8-FBEF-4B6E-8CA2-7A548F0B0181",
+   "path": "/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsd",
+   "name": "analyticsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.analyticsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.analyticsagent": [
+  {
+   "key": "com.apple.analyticsagent",
+   "uuid": "4C7751EF-AB79-4CD3-99ED-57FD7C05C9ED",
+   "path": "/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsagent",
+   "name": "analyticsagent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.analyticsagent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.audioanalyticsd": [
+  {
+   "key": "com.apple.audioanalyticsd",
+   "uuid": "D6DED8E5-0398-4842-A3CC-3ACC219CBC03",
+   "path": "/usr/libexec/audioanalyticsd",
+   "name": "audioanalyticsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.audioanalyticsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.wifianalyticsd": [
+  {
+   "key": "com.apple.wifianalyticsd",
+   "uuid": "53D1C784-7DF8-41C3-8F70-2B0333ADE64D",
+   "path": "/usr/libexec/wifianalyticsd",
+   "name": "wifianalyticsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.wifianalyticsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.ecosystemanalyticsd": [
+  {
+   "key": "com.apple.ecosystemanalyticsd",
+   "uuid": "B032EEAC-A950-4BBE-8DB2-3A5247947CFE",
+   "path": "/System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd",
+   "name": "ecosystemanalyticsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.ecosystemanalyticsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.geoanalyticsd": [
+  {
+   "key": "com.apple.geoanalyticsd",
+   "uuid": "E0238206-0DF3-4A3C-BED9-B29B4B52A7BF",
+   "path": "/System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd",
+   "name": "geoanalyticsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.geoanalyticsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.inputanalyticsd": [
+  {
+   "key": "com.apple.inputanalyticsd",
+   "uuid": "9B89D6CA-AA45-4EE4-910B-05FA1478901B",
+   "path": "/usr/libexec/inputanalyticsd",
+   "name": "inputanalyticsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.inputanalyticsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.osanalyticshelper": [
+  {
+   "key": "com.apple.osanalyticshelper",
+   "uuid": "CD94F161-2DC6-487E-B818-5A4F838F9545",
+   "path": "/System/Library/CoreServices/osanalyticshelper",
+   "name": "osanalyticshelper",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.osanalyticshelper",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.diagnosticspushd": [
+  {
+   "key": "com.apple.diagnosticspushd",
+   "uuid": "5E677063-86ED-4076-B32B-17A37D804493",
+   "path": "/usr/libexec/diagnosticspushd",
+   "name": "diagnosticspushd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.diagnosticspushd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.feedbackd": [
+  {
+   "key": "com.apple.feedbackd",
+   "uuid": "66F4849B-27F6-4F72-BDC8-78C376856723",
+   "path": "/usr/libexec/feedbackd",
+   "name": "feedbackd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.feedbackd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.ap.promotedcontentd": [
+  {
+   "key": "com.apple.ap.promotedcontentd",
+   "uuid": "7D7D18FF-40CC-4363-944B-4931B4117C1A",
+   "path": "/usr/libexec/promotedcontentd",
+   "name": "promotedcontentd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.ap.promotedcontentd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.photoanalysisd": [
+  {
+   "key": "com.apple.photoanalysisd",
+   "uuid": "7180363D-36E0-4CA1-A276-3E1DFA2F9B5E",
+   "path": "/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd",
+   "name": "photoanalysisd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.photoanalysisd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.mediaanalysisd": [
+  {
+   "key": "com.apple.mediaanalysisd",
+   "uuid": "475B8F28-7DE2-4EF3-B353-FB84F8D275A1",
+   "path": "/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd",
+   "name": "mediaanalysisd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.mediaanalysisd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.cloudphotod": [
+  {
+   "key": "com.apple.cloudphotod",
+   "uuid": "E7732E86-A775-454D-9637-C32EA72846EE",
+   "path": "/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/Support//cloudphotod",
+   "name": "cloudphotod",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.cloudphotod",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.mediastream.mstreamd": [
+  {
+   "key": "com.apple.mediastream.mstreamd",
+   "uuid": "66EA4B4E-3AD8-4457-AB50-B6177B2BD47F",
+   "path": "/System/Library/PrivateFrameworks/MediaStream.framework/Versions/A/Support/mstreamd",
+   "name": "mstreamd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.mediastream.mstreamd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.newsd": [
+  {
+   "key": "com.apple.newsd",
+   "uuid": "5705B084-98DC-4B5E-BC00-AF839E03A3C5",
+   "path": "/System/Library/PrivateFrameworks/NewsDaemon.framework/newsd",
+   "name": "newsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.newsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.financed": [
+  {
+   "key": "com.apple.financed",
+   "uuid": "AFF79BAC-BB6C-469F-87C3-0086FEA373EC",
+   "path": "/System/Library/Frameworks/FinanceKit.framework/financed",
+   "name": "financed",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.financed",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.weatherd": [
+  {
+   "key": "com.apple.weatherd",
+   "uuid": "6904097A-575F-4677-9218-000FF0882231",
+   "path": "/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd",
+   "name": "weatherd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.weatherd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.homeenergyd": [
+  {
+   "key": "com.apple.homeenergyd",
+   "uuid": "8563DDBD-6F64-4394-91B0-A9AD45188D14",
+   "path": "/System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd",
+   "name": "homeenergyd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.homeenergyd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.homeeventsd": [
+  {
+   "key": "com.apple.homeeventsd",
+   "uuid": "147E179A-137D-4D0A-B0FA-311B605889BB",
+   "path": "/System/Library/PrivateFrameworks/HomeKitEvents.framework/Support/homeeventsd",
+   "name": "homeeventsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.homeeventsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.Maps.mapssyncd": [
+  {
+   "key": "com.apple.Maps.mapssyncd",
+   "uuid": "8AAB0360-4D17-4F99-9B3F-F5A7EBE20021",
+   "path": "/System/Library/PrivateFrameworks/MapsSync.framework/mapssyncd",
+   "name": "mapssyncd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.Maps.mapssyncd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.Maps.mapspushd": [
+  {
+   "key": "com.apple.Maps.mapspushd",
+   "uuid": "E315B2BC-5DE1-476F-AA9B-D71AFE6A8124",
+   "path": "/System/Library/CoreServices/mapspushd",
+   "name": "mapspushd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.Maps.mapspushd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.maps.destinationd": [
+  {
+   "key": "com.apple.maps.destinationd",
+   "uuid": "076296BB-C667-43F9-8294-2DF80A623347",
+   "path": "/System/Library/CoreServices/destinationd",
+   "name": "destinationd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.maps.destinationd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.chronod": [
+  {
+   "key": "com.apple.chronod",
+   "uuid": "85B59011-C013-49EB-8BE8-DBEF70DD91A3",
+   "path": "/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod",
+   "name": "chronod",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.chronod",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.ScreenTimeAgent": [
+  {
+   "key": "com.apple.ScreenTimeAgent",
+   "uuid": "8060186E-DA3C-4F5F-89EF-F87BD599BFF6",
+   "path": "/System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent",
+   "name": "ScreenTimeAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.ScreenTimeAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.ScreenTimeSettingsAgent": [
+  {
+   "key": "com.apple.ScreenTimeSettingsAgent",
+   "uuid": "D2A17725-98AF-4163-B648-E19D7917E2C3",
+   "path": "/System/Library/PrivateFrameworks/ScreenTimeSettingsFoundation.framework/Versions/A/ScreenTimeSettingsAgent",
+   "name": "ScreenTimeSettingsAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.ScreenTimeSettingsAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.familycircled": [
+  {
+   "key": "com.apple.familycircled",
+   "uuid": "BD5320BE-1EA0-4887-89AF-FCA709A9888A",
+   "path": "/System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled",
+   "name": "familycircled",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.familycircled",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.parentalcontrolsd": [
+  {
+   "key": "com.apple.parentalcontrolsd",
+   "uuid": "E49D48F2-8F7E-40EC-8815-F2EE83B3936D",
+   "path": "/System/Library/PrivateFrameworks/FamilyControls.framework/Resources/parentalcontrolsd",
+   "name": "parentalcontrolsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.parentalcontrolsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.FamilyControlsAgent": [
+  {
+   "key": "com.apple.FamilyControlsAgent",
+   "uuid": "4B4F2F36-F41D-4286-B43F-907AA55B42FE",
+   "path": "/System/Library/Frameworks/FamilyControls.framework/Versions/A/FamilyControlsAgent",
+   "name": "FamilyControlsAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.FamilyControlsAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.familycontrols.useragent": [
+  {
+   "key": "com.apple.familycontrols.useragent",
+   "uuid": "BB16CD5A-2DEF-4377-A517-9EF0B76FE060",
+   "path": "/System/Library/PrivateFrameworks/FamilyControls.framework/Resources/ParentalControls.app",
+   "name": "ParentalControls",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.familycontrols.useragent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.familynotificationd": [
+  {
+   "key": "com.apple.familynotificationd",
+   "uuid": "5085C53B-71BF-4FEB-A0CC-6A63A77674C0",
+   "path": "/System/Library/PrivateFrameworks/FamilyNotification.framework/familynotificationd",
+   "name": "familynotificationd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.familynotificationd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.screensharing.daemon": [
+  {
+   "key": "com.apple.screensharing.daemon",
+   "uuid": "B7DA3BA9-B3FD-47DF-A2D3-CD616E78530C",
+   "path": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+   "name": "screensharingd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.screensharing.daemon",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.screensharing.agent": [
+  {
+   "key": "com.apple.screensharing.agent",
+   "uuid": "21095455-1A1A-4239-8DCC-02C1EFD110E3",
+   "path": "/System/Library/CoreServices/RemoteManagement/ScreensharingAgent.bundle/Contents/MacOS/ScreensharingAgent",
+   "name": "ScreensharingAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.screensharing.agent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.AppleVNCServer": [
+  {
+   "key": "com.apple.AppleVNCServer",
+   "uuid": "DFA49215-F16B-4569-8001-966F60E3F9CE",
+   "path": "/System/Library/CoreServices/RemoteManagement/AppleVNCServer.bundle/Contents/MacOS/AppleVNCServer",
+   "name": "AppleVNCServer",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.AppleVNCServer",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.SSMenuAgent": [
+  {
+   "key": "com.apple.SSMenuAgent",
+   "uuid": "FA1E62FA-38C9-40EA-A1A6-DBA64C3B9D45",
+   "path": "/System/Library/CoreServices/RemoteManagement/SSMenuAgent.app",
+   "name": "SSMenuAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.SSMenuAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.bird": [
+  {
+   "key": "com.apple.bird",
+   "uuid": "8B772AF7-F850-4938-A7DB-F34E0DC58C32",
+   "path": "/System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird",
+   "name": "bird",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.bird",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.iCloudNotificationAgent": [
+  {
+   "key": "com.apple.iCloudNotificationAgent",
+   "uuid": "1DC7BBA7-5099-46B5-BB94-F4E645873016",
+   "path": "/System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent",
+   "name": "iCloudNotificationAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.iCloudNotificationAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.iCloudUserNotificationsd": [
+  {
+   "key": "com.apple.iCloudUserNotificationsd",
+   "uuid": "4FEC5AFA-DC6B-4368-9B4C-547A326FADC1",
+   "path": "/System/Library/PrivateFrameworks/AOSAccounts.framework/Versions/A/Resources/iCloudUserNotificationsd.app",
+   "name": "iCloudUserNotificationsd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.iCloudUserNotificationsd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.icloudmailagent": [
+  {
+   "key": "com.apple.icloudmailagent",
+   "uuid": "F9DF0BF4-9A63-4796-85A9-EF60081A79C2",
+   "path": "/usr/libexec/icloudmailagent",
+   "name": "icloudmailagent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.icloudmailagent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.icloudwebd": [
+  {
+   "key": "com.apple.icloudwebd",
+   "uuid": "1DFA8900-45BA-466C-A0F6-A1A5DA57C16B",
+   "path": "/usr/libexec/icloudwebd",
+   "name": "icloudwebd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.icloudwebd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.itunescloudd": [
+  {
+   "key": "com.apple.itunescloudd",
+   "uuid": "085E7C70-95DB-4D1A-9172-B9D91DC43188",
+   "path": "/System/Library/PrivateFrameworks/iTunesCloud.framework/Support/itunescloudd",
+   "name": "itunescloudd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.itunescloudd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.FindMyMacd": [
+  {
+   "key": "com.apple.FindMyMacd",
+   "uuid": "C129C533-B0BF-45BA-A343-E23E85340C60",
+   "path": "/System/Library/PrivateFrameworks/FindMyMac.framework/Resources/FindMyMacd",
+   "name": "FindMyMacd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.FindMyMacd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.FindMyMacMessenger": [
+  {
+   "key": "com.apple.FindMyMacMessenger",
+   "uuid": "444DADDB-C5AF-4527-9EE0-314618AE987B",
+   "path": "/System/Library/PrivateFrameworks/FindMyMac.framework/Resources/FindMyMacMessenger.app",
+   "name": "FindMyMacMessenger",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.FindMyMacMessenger",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.icloud.findmydeviced": [
+  {
+   "key": "com.apple.icloud.findmydeviced",
+   "uuid": "AEF749E1-A4C1-4960-BBE3-BE7265130F59",
+   "path": "/usr/libexec/findmydeviced",
+   "name": "findmydeviced",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.icloud.findmydeviced",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.icloud.findmydeviced.findmydevice-user-agent": [
+  {
+   "key": "com.apple.icloud.findmydeviced.findmydevice-user-agent",
+   "uuid": "CDD0002B-76B4-4D20-9F3C-A27C4069240E",
+   "path": "/usr/libexec/findmydevice-user-agent",
+   "name": "findmydevice-user-agent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.icloud.findmydeviced.findmydevice-user-agent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.icloud.searchpartyd": [
+  {
+   "key": "com.apple.icloud.searchpartyd",
+   "uuid": "F73B6780-AFA7-4DA4-AE54-3D9BC4E5CA64",
+   "path": "/usr/libexec/searchpartyd",
+   "name": "searchpartyd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.icloud.searchpartyd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.findmy.findmybeaconingd": [
+  {
+   "key": "com.apple.findmy.findmybeaconingd",
+   "uuid": "53DBF0A8-474C-4ECD-B7F6-3E024479B95D",
+   "path": "/usr/libexec/findmybeaconingd",
+   "name": "findmybeaconingd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.findmy.findmybeaconingd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.findmy.findmylocateagent": [
+  {
+   "key": "com.apple.findmy.findmylocateagent",
+   "uuid": "A84884E3-51A6-41AB-ACA8-A93BFA32B64E",
+   "path": "/usr/libexec/findmylocateagent",
+   "name": "findmylocateagent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.findmy.findmylocateagent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.amp.mediasharingd": [
+  {
+   "key": "com.apple.amp.mediasharingd",
+   "uuid": "73444862-D707-4F13-AD21-A91AEA7CB61A",
+   "path": "/System/Library/PrivateFrameworks/AMPSharing.framework/Versions/A/Support/mediasharingd",
+   "name": "mediasharingd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.amp.mediasharingd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.musicd": [
+  {
+   "key": "com.apple.musicd",
+   "uuid": "1A994BEF-B987-4CCC-BB3C-A0B19FE4EBFE",
+   "path": "/System/Library/Frameworks/MusicKit.framework/Support/musicd",
+   "name": "musicd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.musicd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.SafariBookmarksSyncAgent": [
+  {
+   "key": "com.apple.SafariBookmarksSyncAgent",
+   "uuid": "0F54688A-9723-43FE-A86C-B86EF934615D",
+   "path": "/System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent",
+   "name": "SafariBookmarksSyncAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.SafariBookmarksSyncAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.SafariNotificationAgent": [
+  {
+   "key": "com.apple.SafariNotificationAgent",
+   "uuid": "DBFE61FE-439B-40CC-9891-BF4718C7D965",
+   "path": "/System/Cryptexes/App/usr/libexec/SafariNotificationAgent",
+   "name": "SafariNotificationAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.SafariNotificationAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.SafariLaunchAgent": [
+  {
+   "key": "com.apple.SafariLaunchAgent",
+   "uuid": "666443AC-5E0A-44C8-8C40-D4FA097CD5C4",
+   "path": "/System/Cryptexes/App/usr/libexec/SafariLaunchAgent",
+   "name": "SafariLaunchAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.SafariLaunchAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.Safari.PasswordBreachAgent": [
+  {
+   "key": "com.apple.Safari.PasswordBreachAgent",
+   "uuid": "6FC9AB6B-5180-4743-86F2-E28D3416D47E",
+   "path": "/System/Cryptexes/App/usr/libexec/PasswordBreachAgent",
+   "name": "PasswordBreachAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.Safari.PasswordBreachAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.imagent": [
+  {
+   "key": "com.apple.imagent",
+   "uuid": "8EA02953-8A33-4B25-B0EA-CD99F599645D",
+   "path": "/System/Library/PrivateFrameworks/IMCore.framework/imagent.app",
+   "name": "imagent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.imagent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.facetimemessagestored": [
+  {
+   "key": "com.apple.facetimemessagestored",
+   "uuid": "5D4E9E12-DCD9-4E95-A98A-5A98E0A5A8F7",
+   "path": "/System/Library/PrivateFrameworks/FaceTimeMessageStore.framework/facetimemessagestored",
+   "name": "facetimemessagestored",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.facetimemessagestored",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.callhistoryd": [
+  {
+   "key": "com.apple.callhistoryd",
+   "uuid": "E1355733-6AF2-46B7-896A-8A90E46B0B42",
+   "path": "/System/Library/PrivateFrameworks/CallHistory.framework/Support/callhistoryd",
+   "name": "callhistoryd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.callhistoryd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.CallHistorySyncHelper": [
+  {
+   "key": "com.apple.CallHistorySyncHelper",
+   "uuid": "547CE42F-1E58-4A0E-B9B0-E2BFE5DE1214",
+   "path": "/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistorySyncHelper",
+   "name": "CallHistorySyncHelper",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.CallHistorySyncHelper",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.CallHistoryPluginHelper": [
+  {
+   "key": "com.apple.CallHistoryPluginHelper",
+   "uuid": "3AA3F882-E3F3-48A9-9621-CE9120010DFA",
+   "path": "/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper",
+   "name": "CallHistoryPluginHelper",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.CallHistoryPluginHelper",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.TelephonyUtilities": [
+  {
+   "key": "com.apple.TelephonyUtilities",
+   "uuid": "6BB198B9-F334-4073-BD5E-B73B6FCF940F",
+   "path": "/System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd",
+   "name": "callservicesd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.TelephonyUtilities",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.passd": [
+  {
+   "key": "com.apple.passd",
+   "uuid": "7C3DF6A3-6C5F-47E1-A64B-DE232F14BFB6",
+   "path": "/System/Library/PrivateFrameworks/PassKitCore.framework/passd",
+   "name": "passd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.passd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.email.maild": [
+  {
+   "key": "com.apple.email.maild",
+   "uuid": "E679368F-E5D8-4A44-B047-FC27D73D9859",
+   "path": "/System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild",
+   "name": "maild",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.email.maild",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.notes.exchangenotesd": [
+  {
+   "key": "com.apple.notes.exchangenotesd",
+   "uuid": "4F773F53-2EBC-477A-A5BE-36FF9A55211F",
+   "path": "/System/Library/PrivateFrameworks/ExchangeNotes.framework/Versions/Current/exchangenotesd",
+   "name": "exchangenotesd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.notes.exchangenotesd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.contacts.donation-agent": [
+  {
+   "key": "com.apple.contacts.donation-agent",
+   "uuid": "8E60026A-22E8-4082-947A-9CFEE00016E9",
+   "path": "/System/Library/PrivateFrameworks/ContactsDonation.framework/Versions/A/Support/contactsdonationagent",
+   "name": "contactsdonationagent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.contacts.donation-agent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.sidecar-relay": [
+  {
+   "key": "com.apple.sidecar-relay",
+   "uuid": "DE87E839-EAB3-448A-B4E0-E372BE19A6DB",
+   "path": "/usr/libexec/SidecarRelay",
+   "name": "SidecarRelay",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.sidecar-relay",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.sidecar-display-agent": [
+  {
+   "key": "com.apple.sidecar-display-agent",
+   "uuid": "C5FF8D1C-BA47-4967-AFD0-02D9B890518B",
+   "path": "/usr/libexec/SidecarDisplayAgent",
+   "name": "SidecarDisplayAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.sidecar-display-agent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.cmio.ContinuityCaptureAgent": [
+  {
+   "key": "com.apple.cmio.ContinuityCaptureAgent",
+   "uuid": "E584F443-232E-4995-8012-5645B0D7A511",
+   "path": "/usr/libexec/ContinuityCaptureAgent",
+   "name": "ContinuityCaptureAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.cmio.ContinuityCaptureAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.threadradiod": [
+  {
+   "key": "com.apple.threadradiod",
+   "uuid": "D91EF044-373B-4265-B87E-1AD7FE93F1A5",
+   "path": "/System/Library/PrivateFrameworks/CoreThreadRadio.framework/threadradiod",
+   "name": "threadradiod",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.threadradiod",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.UsageTrackingAgent": [
+  {
+   "key": "com.apple.UsageTrackingAgent",
+   "uuid": "A17F0E2C-EB31-4AA8-AEE7-8FACABB95DE0",
+   "path": "/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent",
+   "name": "UsageTrackingAgent",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.UsageTrackingAgent",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.proactived": [
+  {
+   "key": "com.apple.proactived",
+   "uuid": "420C5B04-EB03-46F5-BADE-C23E681FC165",
+   "path": "/usr/libexec/proactived",
+   "name": "proactived",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.proactived",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.proactiveeventtrackerd": [
+  {
+   "key": "com.apple.proactiveeventtrackerd",
+   "uuid": "FA7F4B58-C734-4428-A468-772CFD2D818C",
+   "path": "/usr/libexec/proactiveeventtrackerd",
+   "name": "proactiveeventtrackerd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.proactiveeventtrackerd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.rtcreportingd": [
+  {
+   "key": "com.apple.rtcreportingd",
+   "uuid": "F0EA949A-F826-4239-B0A4-E56ECCE27BF8",
+   "path": "/usr/libexec/rtcreportingd",
+   "name": "rtcreportingd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.rtcreportingd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.seedusaged": [
+  {
+   "key": "com.apple.seedusaged",
+   "uuid": "F872C74F-78E9-45E7-98BA-A125D645F184",
+   "path": "/System/Library/CoreServices/Applications/Feedback Assistant.app/Contents/Library/LaunchServices/seedusaged",
+   "name": "seedusaged",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.seedusaged",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.securityuploadd": [
+  {
+   "key": "com.apple.securityuploadd",
+   "uuid": "5BB119AF-2651-4ED9-B1E1-61EFBADEE52E",
+   "path": "/usr/libexec/securityuploadd",
+   "name": "securityuploadd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.securityuploadd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.DiagnosticsReporter": [
+  {
+   "key": "com.apple.DiagnosticsReporter",
+   "uuid": "76E9AC91-3757-4C45-8888-08968BB35E39",
+   "path": "/System/Library/CoreServices/Diagnostics Reporter.app",
+   "name": "Diagnostics Reporter",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.DiagnosticsReporter",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.pkreporter": [
+  {
+   "key": "com.apple.pkreporter",
+   "uuid": "63A2FF59-AB24-48B8-B4AF-8C989C2A5F21",
+   "path": "/usr/libexec/pkreporter",
+   "name": "pkreporter",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.pkreporter",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.signpost_reporter": [
+  {
+   "key": "com.apple.signpost_reporter",
+   "uuid": "38F32BE4-8950-4C81-B4AE-11AD6114B7BE",
+   "path": "/usr/libexec/signpost_reporter",
+   "name": "signpost_reporter",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.signpost_reporter",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.SoftwareUpdateNotificationManager": [
+  {
+   "key": "com.apple.SoftwareUpdateNotificationManager",
+   "uuid": "B980DB6F-F282-4414-9F13-5300B9EB8924",
+   "path": "/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Resources/SoftwareUpdateNotificationManager.app",
+   "name": "SoftwareUpdateNotificationManager",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.SoftwareUpdateNotificationManager",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.textunderstandingd": [
+  {
+   "key": "com.apple.textunderstandingd",
+   "uuid": "49749073-62B1-43D0-A0D1-B18E33EEBEFA",
+   "path": "/usr/libexec/textunderstandingd",
+   "name": "textunderstandingd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.textunderstandingd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
+ ],
+ "com.apple.wifivelocityd": [
+  {
+   "key": "com.apple.wifivelocityd",
+   "uuid": "5658F904-79AA-4674-923A-B436A3F1C528",
+   "path": "/usr/libexec/wifivelocityd",
+   "name": "wifivelocityd",
+   "endpointAddr": "*",
+   "creation": "2026-12-15T13:52:20+0400",
+   "endpointPort": "*",
+   "isEndpointAddrRegex": 0,
+   "type": 3,
+   "scope": 0,
+   "action": 0,
+   "csInfo": {
+    "signatureIdentifier": "com.apple.wifivelocityd",
+    "signatureStatus": 0,
+    "signatureSigner": 1,
+    "signatureAuthorities": [
+     "macOS Software Signing",
+     "Apple Code Signing Certification Authority",
+     "Apple Root CA"
+    ]
+   }
+  }
  ]
 }

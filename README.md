@@ -36,9 +36,9 @@ zsh dune/mac-setup.sh --check     # confirms everything, changes nothing
 | **Terminal** | Ghostty · zsh with suggestions & highlighting · fzf, zoxide, eza, bat, ripgrep, fd, btop, lazygit, delta |
 | **Code** | Neovim (no plugins, own theme) · herdr · Claude Code · git · gh · mise · Colima + docker |
 | **Browser** | Firefox, themed and trimmed · uBlock Origin + Proton Pass · DRM on · telemetry off |
-| **Media** | mpv (Homebrew build: every codec, Metal + hardware decode, HDR, no Game Mode) · streaming via yt-dlp · Transmission · LocalSend · Keka |
-| **Privacy** | ~115 Apple background services off (Siri, Apple Intelligence, analytics, ads, iCloud sync, Game Mode…) · Apple telemetry blocked. On macOS 27 Apple re-enables its services at every boot, so there only the hosts block and settings apply |
-| **Security** | Firewall + stealth · LuLu outbound firewall (ready-made rules for Apple processes) · FileVault · no SSH / sharing / guest |
+| **Media** | mpv (Homebrew build: every codec, Metal + hardware decode, HDR, no Game Mode) · streaming via yt-dlp · Syncplay (watch together) · Transmission · LocalSend · Keka |
+| **Privacy** | ~115 Apple background services off (Siri, Apple Intelligence, analytics, ads, iCloud sync, Game Mode…) · Apple telemetry blocked. On macOS 27 Apple switches its services back on at boot, so the LuLu rules block their network access instead |
+| **Security** | Firewall + stealth · LuLu outbound firewall (150+ ready-made rules for Apple processes) · FileVault · no SSH / sharing / guest |
 | **Speed** | No animations, More Space display, raised file limits, Spotlight skips caches and build folders |
 | **Updates** | Nothing updates by itself. Run `update` when *you* want: apps, tools, malware definitions, macOS list |
 
