@@ -184,7 +184,7 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "Wallpaper in place"          test -f ~/Pictures/wallpaper.png
   check "mpv is the default player"   sh -c "duti -x mp4 | grep -q mpv.app && duti -x mkv | grep -q mpv.app"
   check "Syncplay uses mpv"           grep -q "playerpath = .*/bin/mpv" ~/.config/syncplay.ini
-  check "Syncplay has fixed Qt"       grep -q "__version__ = \"6.12.1\"" /Applications/Syncplay.app/Contents/Resources/lib/python3.10/PySide6/__init__.py
+  check "Syncplay has fixed Qt"       zsh -c 'autoload is-at-least; f=(/Applications/Syncplay.app/Contents/Resources/lib/python3.*/PySide6/__init__.py(N)); is-at-least 6.11.2 "$(sed -n "s/^__version__ = \"\(.*\)\"/\1/p" $f[1] 2>/dev/null)"'
   check "LuLu running"                pgrep -xq LuLu
   if has_full_disk_access; then     # these two read protected folders: without FDA they'd fail falsely
     check "Spotlight exclusions"      sudo sh -c "/usr/libexec/PlistBuddy -c 'Print :Exclusions' $SPOTLIGHT_CFG | grep -q Caches"
@@ -364,37 +364,48 @@ OSA
 }
 [[ -x $BREW/bin/mpv ]] && { make_mpv_app || warn "mpv.app not built — play files with: mpv FILE"; }
 # Syncplay (watch in sync with friends, drives mpv): Homebrew disabled its cask because the app is
-# ad-hoc signed. Same official release, fetched from GitHub and checksum-pinned.
-SYNCPLAY_URL=https://github.com/Syncplay/syncplay/releases/download/v1.7.6/Syncplay_1.7.6.dmg
-SYNCPLAY_SHA=b027d9ba402953db9fe66f2d3770d16e500f1f6ac7e5a5a6e9552310fe9febb7
-if [[ ! -d /Applications/Syncplay.app ]]; then
-  SP_TMP=$(mktemp -d)
-  if retry curl -fsSL -o $SP_TMP/syncplay.dmg $SYNCPLAY_URL && print "$SYNCPLAY_SHA  $SP_TMP/syncplay.dmg" | shasum -a 256 -c --status; then
-    hdiutil attach -nobrowse -quiet -readonly -mountpoint $SP_TMP/mnt $SP_TMP/syncplay.dmg \
-      && ditto $SP_TMP/mnt/Syncplay.app /Applications/Syncplay.app || warn "Syncplay unpack failed"
-    hdiutil detach -quiet $SP_TMP/mnt 2>/dev/null
-  else warn "Syncplay download failed or checksum mismatch — not installed"; fi
-  rm -rf "${SP_TMP:?}"
-fi
-# Syncplay 1.7.6 bundles Qt 6.11.1, which crashes on macOS 27.2 as soon as the main window builds its menu bar
-# (QTBUG-147602, fixed in Qt 6.11.2; upstream Syncplay PR #832). Swap in PySide6 6.12.1 from PyPI, checksum-pinned;
-# its abi3 wheels fit the app's own Python 3.10. -4: PyPI's IPv6 route here crawls at ~50 KB/s.
-SP_LIB=/Applications/Syncplay.app/Contents/Resources/lib/python3.10
-if [[ -d $SP_LIB/PySide6 ]] && ! grep -q '__version__ = "6.12.1"' $SP_LIB/PySide6/__init__.py; then
-  SP_TMP=$(mktemp -d) SP_OK=1
+# ad-hoc signed. syncplay-update installs or updates the official GitHub release; `update` runs it too.
+mkdir -p ~/.local/bin
+cat > ~/.local/bin/syncplay-update <<'SH'
+#!/bin/zsh
+# managed by mac-setup — installs/updates Syncplay from its official GitHub release
+emulate -L zsh; setopt err_return pipe_fail
+autoload -Uz is-at-least
+APP=/Applications/Syncplay.app
+have=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' $APP/Contents/Info.plist 2>/dev/null || print 0)
+rel=$(curl -fsSL https://api.github.com/repos/Syncplay/syncplay/releases/latest) || { print "Syncplay: can't reach GitHub"; return 1; }
+tag=$(jq -r .tag_name <<<$rel); want=${tag#v}
+url=$(jq -r '.assets[] | select(.name|test("^Syncplay_.*\\.dmg$")) | .browser_download_url' <<<$rel | head -1)
+sha=$(jq -r '.assets[] | select(.name|test("^Syncplay_.*\\.dmg$")) | .digest' <<<$rel | head -1); sha=${sha#sha256:}
+tmp=$(mktemp -d); trap 'hdiutil detach -quiet $tmp/mnt 2>/dev/null; rm -rf "${tmp:?}"' EXIT
+if [[ -n $url && -n $sha ]] && ! is-at-least $want $have; then
+  print "Syncplay: $have → $want"
+  # checksum is the one GitHub publishes for the release asset
+  curl -fsSL -o $tmp/s.dmg $url && print "$sha  $tmp/s.dmg" | shasum -a 256 -c --status \
+    || { print "Syncplay: download failed or checksum mismatch — kept $have"; return 1; }
+  hdiutil attach -nobrowse -quiet -readonly -mountpoint $tmp/mnt $tmp/s.dmg
+  rm -rf $APP.new && ditto $tmp/mnt/Syncplay.app $APP.new && rm -rf $APP && mv $APP.new $APP
+  xattr -dr com.apple.quarantine $APP 2>/dev/null   # checksum verified above
+else print "Syncplay: $have is current"; fi
+# Qt older than 6.11.2 crashes on macOS 27.2 when the menu bar is built (QTBUG-147602; Syncplay 1.7.6 ships 6.11.1,
+# upstream PR #832). Swap in checksum-pinned PySide6 6.12.1 (abi3: fits the app's Python 3.10+). Skipped once a
+# release bundles a fixed Qt. -4: PyPI's IPv6 route here crawls at ~50 KB/s.
+lib=($APP/Contents/Resources/lib/python3.*(N/)); lib=${lib[1]}
+qt=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' $lib/PySide6/__init__.py 2>/dev/null)
+if [[ -n $qt ]] && ! is-at-least 6.11.2 $qt; then
+  print "Syncplay: replacing its Qt $qt with 6.12.1 (macOS 27 crash fix)"
   for w in "5b/3e/1ed44e5d0a6eb2b075b18cd66095f735989310d4c566909c3a5f8b5a2f82/pyside6_essentials-6.12.1-cp310-abi3-macosx_14_0_universal2.whl 57145211a3d42fef0e03053e2e95558e9f46e719a7144533b04d50820666c66c" \
            "d2/b6/f9ae48ca4831a5c22527453da80348537ef86b418dd6febac4e29d0a317d/shiboken6-6.12.1-cp310-abi3-macosx_14_0_universal2.whl 65674daaf4722d392c7d01859bf26a38e878a7a7d9d49ae2a8eba49ff70df084"; do
-    SP_WHL=$SP_TMP/${${w%% *}##*/}
-    retry curl -4 -fsSL -o $SP_WHL https://files.pythonhosted.org/packages/${w%% *} \
-      && print "${w##* }  $SP_WHL" | shasum -a 256 -c --status && unzip -q -o $SP_WHL -d $SP_TMP/x || SP_OK=0
+    whl=$tmp/${${w%% *}##*/}
+    curl -4 -fsSL -o $whl https://files.pythonhosted.org/packages/${w%% *} && print "${w##* }  $whl" | shasum -a 256 -c --status \
+      && unzip -q -o $whl -d $tmp/x || { print "Syncplay: Qt fix download failed — it will crash on macOS 27"; return 1; }
   done
-  if (( SP_OK )) && [[ -d $SP_TMP/x/PySide6 && -d $SP_TMP/x/shiboken6 ]]; then
-    rm -rf $SP_LIB/PySide6 $SP_LIB/shiboken6 && cp -R $SP_TMP/x/PySide6 $SP_TMP/x/shiboken6 $SP_LIB/ \
-      && codesign --force --deep -s - /Applications/Syncplay.app 2>/dev/null
-  else warn "Syncplay Qt fix not applied — it will crash on macOS 27 (download or checksum failed)"; fi
-  rm -rf "${SP_TMP:?}"
+  rm -rf $lib/PySide6 $lib/shiboken6 && cp -R $tmp/x/PySide6 $tmp/x/shiboken6 $lib/
+  codesign --force --deep -s - $APP 2>/dev/null   # re-sign after editing (ad hoc, local)
 fi
-xattr -dr com.apple.quarantine /Applications/Syncplay.app 2>/dev/null   # verified above; opens without a Gatekeeper prompt
+SH
+chmod 755 ~/.local/bin/syncplay-update
+retry zsh ~/.local/bin/syncplay-update || warn "Syncplay not installed or not fixed — run: syncplay-update"
 
 # ── 3. Remove Apple apps ──────────────────────────────────────────────────────
 # Only the removable ones — Safari, Mail, Music and co. live on the sealed system volume.
@@ -450,7 +461,7 @@ for a in /Applications/LocalSend.app; do [[ -d $a ]] && { sudo $FIREWALL --add $
 sudo launchctl disable system/com.openssh.sshd 2>/dev/null; sudo launchctl bootout system/com.openssh.sshd 2>/dev/null
 SWUPDATE=/Library/Preferences/com.apple.SoftwareUpdate
 # Updates: nothing checks, downloads or installs by itself. Check by hand:
-#   run `update` (apps, tools, malware definitions, macOS list)
+#   run `update` (apps, tools, Syncplay, malware definitions, macOS list)
 for k in AutomaticCheckEnabled AutomaticDownload AutomaticallyInstallMacOSUpdates AutomaticallyInstallAppUpdates \
          CriticalUpdateInstall ConfigDataInstall; do sudo defaults write $SWUPDATE $k -bool false; done
 sudo defaults write /Library/Preferences/com.apple.commerce AutoUpdate -bool false
@@ -783,6 +794,7 @@ update() {
   brew update && brew upgrade && brew upgrade --cask --greedy
   command -v mise >/dev/null && mise upgrade
   print -P "%F{#ff5f45}▸%f malware definitions (XProtect):"; sudo xprotect update 2>&1 | sed 's/^/  /'
+  print -P "%F{#ff5f45}▸%f Syncplay:"; ~/.local/bin/syncplay-update 2>&1 | sed 's/^/  /'
   brew cleanup --prune=all -s
   print -P "%F{#ff5f45}▸%f macOS updates:"; softwareupdate --list 2>&1 | sed 's/^/  /'
 }
