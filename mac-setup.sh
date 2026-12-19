@@ -1201,7 +1201,7 @@ cat > $FF_POLICY <<'JSON'
   "DisplayBookmarksToolbar": "never",
   "AppAutoUpdate": false,
   "BackgroundAppUpdate": false,
-  "ExtensionUpdate": false,
+  "ExtensionUpdate": true,
   "NewTabPage": false,
   "Homepage": { "URL": "about:blank", "StartPage": "homepage", "Locked": false },
   "DisableTelemetry": true,
