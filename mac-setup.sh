@@ -302,15 +302,6 @@ say "Installing apps"
 retry() { local i; for i in 1 2 3; do "$@" && return 0; print "  retry $i/3: $*"; sleep $((i*5)); done; return 1; }
 brew update --quiet || true
 export HOMEBREW_DOWNLOAD_CONCURRENCY=auto                     # fetch several bottles at once
-# Earlier versions of this script installed AeroSpace + AltTab; OmniWM does both jobs and won't tile while AeroSpace runs.
-# Only a Mac still carrying this script's AeroSpace config is touched.
-if grep -q "managed by mac-setup" ~/.config/aerospace/aerospace.toml 2>/dev/null; then
-  say "Replacing AeroSpace and AltTab with OmniWM"
-  for a in AeroSpace AltTab; do pgrep -xq $a && osascript -e "quit app \"$a\""; done
-  for c in aerospace alt-tab; do brew list --cask $c &>/dev/null && { brew uninstall --cask --zap $c || warn "old app $c not removed"; }; done
-  brew untap nikitabobko/tap 2>/dev/null
-  brew list --cask aerospace &>/dev/null || { mkdir -p ~/.Trash && mv ~/.config/aerospace ~/.Trash/aerospace-config-$(date +%s); }
-fi
 missing_casks=(); for c in $CASKS;    do brew list --cask ${c:t} &>/dev/null || missing_casks+=$c; done
 missing_formulae=(); for f in $FORMULAE; do brew list ${f:t}        &>/dev/null || missing_formulae+=$f; done
 (( ${#missing_formulae} )) && { brew install ${missing_formulae[@]} || true; }

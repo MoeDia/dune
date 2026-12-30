@@ -44,8 +44,6 @@ zsh dune/mac-setup.sh --check     # changes nothing
 
 **macOS 26:** OmniWM 0.9.7 is the last version that runs there; newer ones need macOS 27.
 
-**Coming from an older dune?** Re-run the script: it removes the AeroSpace and AltTab it installed and sets up OmniWM with the same shortcuts.
-
 ## Screens
 
 <img src="docs/render-2.png" alt="Ghostty with herdr, Neovim and Claude Code" width="100%">
