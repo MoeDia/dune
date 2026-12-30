@@ -29,11 +29,11 @@ trap 'print -P "\n%F{214}Stopped.%f Safe to re-run — every step skips what is 
 
 # ── Settings: what gets installed (edit here) ─────────────────────────────────
 CASKS=(ghostty firefox lulu claude-code localsend transmission desktoppr
-       font-commit-mono maccy keka alt-tab nikitabobko/tap/aerospace)
+       font-commit-mono maccy keka omniwm)
 FORMULAE=(herdr neovim git duti defaultbrowser ripgrep fd displayplacer
           fzf zoxide eza bat git-delta lazygit btop gh jq fastfetch mise
           zsh-autosuggestions zsh-syntax-highlighting colima docker docker-compose ffmpeg yt-dlp mpv)
-APPS=(Ghostty Firefox mpv Syncplay LuLu LocalSend Transmission AeroSpace Maccy Keka AltTab)          # checked in /Applications
+APPS=(Ghostty Firefox mpv Syncplay LuLu LocalSend Transmission OmniWM Maccy Keka)          # checked in /Applications
 BINS=(claude herdr nvim git rg fd fzf zoxide eza bat delta lazygit btop gh jq fastfetch mise colima docker ffmpeg yt-dlp mpv)  # checked on PATH
 
 # ── Apple background services to switch off ───────────────────────────────────
@@ -186,6 +186,7 @@ run_checks() {   # read-only checklist — reports, changes nothing
   check "Syncplay uses mpv"           grep -q "playerpath = .*/bin/mpv" ~/.config/syncplay.ini
   check "Syncplay has fixed Qt"       zsh -c 'autoload is-at-least; f=(/Applications/Syncplay.app/Contents/Resources/lib/python3.*/PySide6/__init__.py(N)); is-at-least 6.11.2 "$(sed -n "s/^__version__ = \"\(.*\)\"/\1/p" $f[1] 2>/dev/null)"'
   check "LuLu running"                pgrep -xq LuLu
+  [[ ${AFTER_REBOOT:-0} == 1 ]] && check "OmniWM running" pgrep -xq OmniWM   # setup itself opens it last
   if has_full_disk_access; then     # these two read protected folders: without FDA they'd fail falsely
     check "Spotlight exclusions"      sudo sh -c "/usr/libexec/PlistBuddy -c 'Print :Exclusions' $SPOTLIGHT_CFG | grep -q Caches"
     local ffp ffmiss=0; for ffp in "${(@f)$(ff_profiles)}"; do [[ -z $ffp || -f $ffp/chrome/userChrome.css ]] || ((ffmiss++)); done
@@ -301,6 +302,15 @@ say "Installing apps"
 retry() { local i; for i in 1 2 3; do "$@" && return 0; print "  retry $i/3: $*"; sleep $((i*5)); done; return 1; }
 brew update --quiet || true
 export HOMEBREW_DOWNLOAD_CONCURRENCY=auto                     # fetch several bottles at once
+# Earlier versions of this script installed AeroSpace + AltTab; OmniWM does both jobs and won't tile while AeroSpace runs.
+# Only a Mac still carrying this script's AeroSpace config is touched.
+if grep -q "managed by mac-setup" ~/.config/aerospace/aerospace.toml 2>/dev/null; then
+  say "Replacing AeroSpace and AltTab with OmniWM"
+  for a in AeroSpace AltTab; do pgrep -xq $a && osascript -e "quit app \"$a\""; done
+  for c in aerospace alt-tab; do brew list --cask $c &>/dev/null && { brew uninstall --cask --zap $c || warn "old app $c not removed"; }; done
+  brew untap nikitabobko/tap 2>/dev/null
+  brew list --cask aerospace &>/dev/null || { mkdir -p ~/.Trash && mv ~/.config/aerospace ~/.Trash/aerospace-config-$(date +%s); }
+fi
 missing_casks=(); for c in $CASKS;    do brew list --cask ${c:t} &>/dev/null || missing_casks+=$c; done
 missing_formulae=(); for f in $FORMULAE; do brew list ${f:t}        &>/dev/null || missing_formulae+=$f; done
 (( ${#missing_formulae} )) && { brew install ${missing_formulae[@]} || true; }
@@ -791,7 +801,14 @@ alias ls="eza --group-directories-first" ll="eza -l --git --group-directories-fi
 alias tree="eza --tree --level 2" cat="bat --paging=never" lg=lazygit top=btop vim=nvim vi=nvim g=git
 # manual updates — the only way anything updates on this Mac
 update() {
-  brew update && brew upgrade && brew upgrade --cask --greedy
+  local tiler=
+  brew update
+  # an app replaced while it runs loses its window permission and stops tiling: quit OmniWM first, reopen after
+  if pgrep -xq OmniWM && brew outdated --cask --greedy --quiet | grep -qx omniwm; then
+    tiler=1; osascript -e 'quit app "OmniWM"'
+  fi
+  brew upgrade && brew upgrade --cask --greedy
+  [[ -n \$tiler ]] && { pgrep -xq OmniWM || open -a OmniWM; }
   command -v mise >/dev/null && mise upgrade
   print -P "%F{#ff5f45}▸%f malware definitions (XProtect):"; sudo xprotect update 2>&1 | sed 's/^/  /'
   print -P "%F{#ff5f45}▸%f Syncplay:"; ~/.local/bin/syncplay-update 2>&1 | sed 's/^/  /'
@@ -941,78 +958,82 @@ PY
 defaults write org.m0k.transmission SUEnableAutomaticChecks -bool false
 defaults write org.m0k.transmission SUAutomaticallyUpdate -bool false
 
-# AeroSpace: tiling with gaps; Alt+H/J/K/L focus, Alt+Shift+H/J/K/L move, Alt+1–5 workspaces.
-# Letter workspaces and Alt-Tab are left out (Alt-B/F word jumps in the shell, AltTab owns Alt-Tab).
-put ~/.config/aerospace/aerospace.toml <<'EOF'
-# managed by mac-setup
-config-version = 2
-start-at-login = true
-after-startup-command = []
-enable-normalization-flatten-containers = true
-enable-normalization-opposite-orientation-for-nested-containers = true
-accordion-padding = 24
-default-root-container-layout = 'tiles'
-default-root-container-orientation = 'auto'
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
-automatically-unhide-macos-hidden-apps = false
-persistent-workspaces = ["1", "2", "3", "4", "5"]
-key-mapping.preset = 'qwerty'
-gaps.inner.horizontal = 8
-gaps.inner.vertical =   8
-gaps.outer.left =       8
-gaps.outer.bottom =     8
-gaps.outer.top =        8
-gaps.outer.right =      8
-
-[mode.main.binding]
-    alt-slash = 'layout tiles horizontal vertical'
-    alt-comma = 'layout accordion horizontal vertical'
-    alt-shift-f = 'fullscreen'
-    alt-h = 'focus left'
-    alt-j = 'focus down'
-    alt-k = 'focus up'
-    alt-l = 'focus right'
-    alt-shift-h = 'move left'
-    alt-shift-j = 'move down'
-    alt-shift-k = 'move up'
-    alt-shift-l = 'move right'
-    alt-minus = 'resize smart -50'
-    alt-equal = 'resize smart +50'
-    alt-1 = 'workspace 1'
-    alt-2 = 'workspace 2'
-    alt-3 = 'workspace 3'
-    alt-4 = 'workspace 4'
-    alt-5 = 'workspace 5'
-    alt-shift-1 = 'move-node-to-workspace 1'
-    alt-shift-2 = 'move-node-to-workspace 2'
-    alt-shift-3 = 'move-node-to-workspace 3'
-    alt-shift-4 = 'move-node-to-workspace 4'
-    alt-shift-5 = 'move-node-to-workspace 5'
-    alt-shift-semicolon = 'mode service'
-
-[mode.service.binding]
-    esc = ['reload-config', 'mode main']
-    r = ['flatten-workspace-tree', 'mode main']
-    f = ['layout floating tiling', 'mode main']
-    backspace = ['close-all-windows-but-current', 'mode main']
-
-# float small utility windows instead of tiling them
-[[on-window-detected]]
-    if.app-id = 'com.apple.systempreferences'
-    run = 'layout floating'
-[[on-window-detected]]
-    if.app-id = 'com.apple.finder'
-    run = 'layout floating'
-[[on-window-detected]]
-    if.app-id = 'org.localsend.localsendApp'
-    run = 'layout floating'
-[[on-window-detected]]
-    if.app-id = 'com.objective-see.lulu.app'
-    run = 'layout floating'
-[[on-window-detected]]
-    if.app-id = 'org.p0deje.Maccy'
-    run = 'layout floating'
+# OmniWM: tiling with gaps + the ⌥⇥ window switcher. Alt+H/J/K/L focus, Alt+Shift+H/J/K/L move, Alt+1–5 workspaces.
+# Free and open source. Its bar, drop-down terminal, borders, animations and update checks are off.
+put ~/.config/omniwm/settings.luau <<'EOF'
+--!strict
+-- managed by mac-setup
+local settings: OmniWMSettings = {
+    general = { defaultLayoutType = "dwindle", animationsEnabled = false, updateChecksEnabled = false },
+    gaps = { size = 8, outer = { left = 8, right = 8, top = 8, bottom = 8 }, fullscreenUsesOuterGaps = true },
+    borders = { enabled = false },
+    workspaceBar = { enabled = false },
+    hiddenBar = { enabled = false },
+    quakeTerminal = { enabled = false },
+    -- ⌥⇥ lists every window, most recent first; ⌘⇥ stays the macOS app switcher
+    windowSwitcher = { enabled = true, optionTab = "allWorkspaces", commandTab = "disabled", order = "lastUsed" },
+    workspaces = {
+        { id = "D0E00000-0000-4000-8000-000000000001", name = "1", layoutType = "dwindle", monitorAssignment = { type = "main" } },
+        { id = "D0E00000-0000-4000-8000-000000000002", name = "2", layoutType = "dwindle", monitorAssignment = { type = "main" } },
+        { id = "D0E00000-0000-4000-8000-000000000003", name = "3", layoutType = "dwindle", monitorAssignment = { type = "main" } },
+        { id = "D0E00000-0000-4000-8000-000000000004", name = "4", layoutType = "dwindle", monitorAssignment = { type = "main" } },
+        { id = "D0E00000-0000-4000-8000-000000000005", name = "5", layoutType = "dwindle", monitorAssignment = { type = "main" } },
+    },
+    -- actions not listed here have no shortcut; modeKey = the key to press after ⌥⇧;
+    hotkeys = {
+        { id = "focus.left", binding = "Option+H" },
+        { id = "focus.down", binding = "Option+J" },
+        { id = "focus.up", binding = "Option+K" },
+        { id = "focus.right", binding = "Option+L" },
+        { id = "move.left", binding = "Option+Shift+H" },
+        { id = "move.down", binding = "Option+Shift+J" },
+        { id = "move.up", binding = "Option+Shift+K" },
+        { id = "move.right", binding = "Option+Shift+L" },
+        { id = "switchWorkspace.0", binding = "Option+1" },
+        { id = "switchWorkspace.1", binding = "Option+2" },
+        { id = "switchWorkspace.2", binding = "Option+3" },
+        { id = "switchWorkspace.3", binding = "Option+4" },
+        { id = "switchWorkspace.4", binding = "Option+5" },
+        { id = "moveToWorkspace.0", binding = "Option+Shift+1" },
+        { id = "moveToWorkspace.1", binding = "Option+Shift+2" },
+        { id = "moveToWorkspace.2", binding = "Option+Shift+3" },
+        { id = "moveToWorkspace.3", binding = "Option+Shift+4" },
+        { id = "moveToWorkspace.4", binding = "Option+Shift+5" },
+        { id = "toggleSplit", binding = "Option+Slash" },
+        { id = "toggleWorkspaceLayout", binding = "Option+Comma" },
+        { id = "resizeFocusedWindow.shrink", binding = "Option+Minus" },
+        { id = "resizeFocusedWindow.grow", binding = "Option+Equal" },
+        { id = "toggleFullscreen", binding = "Option+Shift+F" },
+        { id = "beginPrefix", binding = "Option+Shift+Semicolon" },
+        { id = "toggleFocusedWindowFloating", binding = "Unassigned", modeKey = "F" },
+        { id = "balanceSizes", binding = "Unassigned", modeKey = "R" },
+    },
+    -- float small utility windows instead of tiling them; minimum sizes are OmniWM's own defaults
+    appRules = {
+        { bundleId = "com.apple.systempreferences", layout = "float" },
+        { bundleId = "com.apple.finder", layout = "float" },
+        { bundleId = "org.localsend.localsendApp", layout = "float" },
+        { bundleId = "com.objective-see.lulu.app", layout = "float" },
+        { bundleId = "org.p0deje.Maccy", layout = "float" },
+        { bundleId = "org.mozilla.firefox", minWidth = 500, minHeight = 120 },
+        { bundleId = "com.mitchellh.ghostty", minWidth = 90, minHeight = 48 },
+    },
+}
+return settings
 EOF
+# Start it at login. Skipped when it already runs: opening OmniWM twice pops up its settings window.
+mkdir -p ~/Library/LaunchAgents
+cat > ~/Library/LaunchAgents/local.omniwm.plist <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>local.omniwm</string>
+  <key>AssociatedBundleIdentifiers</key><string>com.barut.OmniWM</string>
+  <key>ProgramArguments</key><array><string>/bin/sh</string><string>-c</string>
+    <string>pgrep -xq OmniWM || open -a OmniWM</string></array>
+  <key>RunAtLoad</key><true/>
+</dict></plist>
+XML
 # btop in the dune palette
 put ~/.config/btop/themes/dune.theme <<'EOF'
 # managed by mac-setup
@@ -1092,10 +1113,8 @@ EOF
 # docker CLI ↔ Colima (open-source VM) + the compose plugin
 mkdir -p ~/.docker
 [[ -f ~/.docker/config.json ]] || print -r -- '{ "cliPluginsExtraDirs": ["'$BREW'/lib/docker/cli-plugins"] }' > ~/.docker/config.json
-# Maccy / AltTab: quiet, no update checks
+# Maccy / Keka: quiet, no update checks
 defaults write org.p0deje.Maccy SUEnableAutomaticChecks -bool false
-defaults write com.lwouis.alt-tab-macos SUEnableAutomaticChecks -bool false
-defaults write com.lwouis.alt-tab-macos updatePolicy -int 0
 defaults write com.aone.keka SUEnableAutomaticChecks -bool false
 defaults write com.aone.keka SUAutomaticallyUpdate -bool false
 
@@ -1386,13 +1405,15 @@ say "Done → REBOOT. Then the clicks macOS won't let a script do:"
 print "  • LuLu: switch it on in the settings page that opened, then LuLu › Rules › Import › Downloads/lulu-rules-dune.json"
 print "  • Click “Use Firefox” in the default-browser dialog"
 print "  • Proton Pass: sign in (Firefox › puzzle-piece button)"
-print "  • AeroSpace, AltTab, Maccy: click Allow for Accessibility when each first opens"
+print "  • OmniWM: allow what it asks for (System & App Protection Override or Accessibility, Input Monitoring; Screen Recording"
+print "    only adds previews to ⌥⇥), then click Skip Setup — its settings are already in place"
+print "  • Maccy: click Allow for Accessibility when it first opens"
 print "  • Maccy: menu bar icon › Settings › Launch at login (so ⇧⌘C works after a restart)"
 print "  • Cheat sheet: ~/quickstart.html (open in Firefox now)"
 print "  • Finder sidebar: drag out what you don't use (macOS no longer lets scripts edit it)"
 print "  • After the reboot, confirm everything:  zsh ${(D)KIT}/mac-setup.sh --check"
 command -v claude >/dev/null && [[ ! -f ~/.claude.json ]] && open -na Ghostty --args -e claude   # log in to Claude Code
-for a in AeroSpace AltTab Maccy; do [[ -d /Applications/$a.app ]] && open -a $a; done
+for a in OmniWM Maccy; do [[ -d /Applications/$a.app ]] && ! pgrep -xq $a && open -a $a; done
 (( ${#FAILS} )) && { print -P "%F{214}Needs attention:%f"; printf '  - %s\n' "${FAILS[@]}"; } \
                || print -P "%F{114}Everything checked out.%f"
 if [[ -t 0 ]] && read -q "?Reboot now? [y/N] "; then print; sudo shutdown -r now; fi; print

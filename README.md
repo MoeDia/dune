@@ -30,7 +30,7 @@ zsh dune/mac-setup.sh --check     # changes nothing
 |---|---|
 | **Look** | Dark, coral accent, square corners, no transparency, Commit Mono |
 | **Bars** | Menu bar and Dock auto-hide · Dock on the left · clock with seconds |
-| **Windows** | [AeroSpace](https://github.com/nikitabobko/AeroSpace) tiling · AltTab · Maccy clipboard |
+| **Windows** | [OmniWM](https://github.com/OmniNull/OmniWM) tiling + window switcher (free, no paid tier) · Maccy clipboard |
 | **Terminal** | Ghostty · zsh · fzf, zoxide, eza, bat, ripgrep, fd, btop, lazygit, delta |
 | **Code** | Neovim · herdr · Claude Code · git · gh · mise · Colima + docker |
 | **Browser** | Firefox, themed · uBlock Origin + Proton Pass · telemetry off |
@@ -41,6 +41,10 @@ zsh dune/mac-setup.sh --check     # changes nothing
 | **Updates** | Nothing updates by itself. Run `update` when you want to |
 
 **macOS 27:** Apple turns its services back on at every boot. The LuLu rules cut their network access instead. After setup, import them: LuLu › Rules › Import › `~/Downloads/lulu-rules-dune.json`.
+
+**macOS 26:** OmniWM 0.9.7 is the last version that runs there; newer ones need macOS 27.
+
+**Coming from an older dune?** Re-run the script: it removes the AeroSpace and AltTab it installed and sets up OmniWM with the same shortcuts.
 
 ## Screens
 
